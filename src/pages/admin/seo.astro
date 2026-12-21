@@ -110,12 +110,12 @@ function badgeClasses(status: CheckStatus): string {
           novalidate
         >
           <div>
-            <label for="admin-email" class="block font-label text-label-sm text-light-on-surface mb-1">Admin Email</label>
+            <label for="admin-email" class="block font-label text-label-sm text-light-on-surface mb-1">Username or Email</label>
             <input
               id="admin-email"
-              type="email"
+              type="text"
               autocomplete="username"
-              placeholder="admin@company.com"
+              placeholder="admin (or admin@bsbagency.com)"
               class="w-full rounded-md border border-light-outline-variant px-gutter-md py-2 font-body text-body-sm"
             />
           </div>
@@ -420,10 +420,11 @@ function badgeClasses(status: CheckStatus): string {
       return;
     }
 
-    const email = emailInput?.value.trim() || '';
+    const rawUser = emailInput?.value.trim() || '';
+    const email = rawUser && !rawUser.includes('@') ? `${rawUser.toLowerCase()}@bsbagency.com` : rawUser;
     const password = passInput?.value || '';
     if (!email || !password) {
-      setStatus('Signed Out', 'Please enter both email and password.');
+      setStatus('Signed Out', 'Please enter both username/email and password.');
       return;
     }
 
