@@ -15,8 +15,8 @@ export interface SupabaseConfig {
 }
 
 export function getSupabaseConfig(): SupabaseConfig {
-  const url = import.meta.env.PUBLIC_SUPABASE_URL || '';
-  const anonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
+  const url = (import.meta.env.PUBLIC_SUPABASE_URL || '').trim().replace(/\/$/, '');
+  const anonKey = (import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '').trim();
 
   return {
     url,

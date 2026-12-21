@@ -180,7 +180,9 @@ async function handleLeadSubmission(request: Request, env: Env): Promise<Respons
     );
   }
 
-  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
+  const supaUrl = env.SUPABASE_URL?.trim().replace(/\/$/, '');
+  const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!supaUrl || !serviceKey) {
     return jsonResponse(
       {
         error: 'Lead backend is not configured yet.',
@@ -191,12 +193,12 @@ async function handleLeadSubmission(request: Request, env: Env): Promise<Respons
   }
 
   const clientIpHash = await sha256Hex(clientIp);
-  const insertRes = await fetch(`${env.SUPABASE_URL.replace(/\/$/, '')}/rest/v1/leads`, {
+  const insertRes = await fetch(`${supaUrl}/rest/v1/leads`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-      Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+      apikey: serviceKey,
+      Authorization: `Bearer ${serviceKey}`,
       Prefer: 'return=minimal',
     },
     body: JSON.stringify({
@@ -232,7 +234,10 @@ async function verifyAdminRequest(
   request: Request,
   env: Env
 ): Promise<{ admin?: VerifiedAdmin; error?: Response }> {
-  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
+  const baseUrl = env.SUPABASE_URL?.trim().replace(/\/$/, '') || '';
+  const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY?.trim() || '';
+  const anonKey = env.SUPABASE_ANON_KEY?.trim() || '';
+  if (!baseUrl || !serviceKey) {
     return {
       error: jsonResponse(
         { error: 'Admin authentication backend is not configured.', code: 'SUPABASE_NOT_CONFIGURED' },
@@ -247,10 +252,9 @@ async function verifyAdminRequest(
     return { error: jsonResponse({ error: 'Authentication required.' }, 401) };
   }
 
-  const baseUrl = env.SUPABASE_URL.replace(/\/$/, '');
   const userRes = await fetch(`${baseUrl}/auth/v1/user`, {
     headers: {
-      apikey: env.SUPABASE_ANON_KEY || env.SUPABASE_SERVICE_ROLE_KEY,
+      apikey: anonKey || serviceKey,
       Authorization: `Bearer ${token}`,
     },
   });
@@ -268,8 +272,8 @@ async function verifyAdminRequest(
     `${baseUrl}/rest/v1/admin_users?user_id=eq.${encodeURIComponent(userData.id)}&select=user_id,email,role&limit=1`,
     {
       headers: {
-        apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-        Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`,
+        apikey: serviceKey,
+        Authorization: `Bearer ${serviceKey}`,
       },
     }
   );
@@ -292,10 +296,11 @@ async function handleAdminRoutes(request: Request, env: Env, pathname: string): 
   const { admin, error } = await verifyAdminRequest(request, env);
   if (error || !admin) return error!;
 
-  const baseUrl = env.SUPABASE_URL!.replace(/\/$/, '');
+  const baseUrl = env.SUPABASE_URL!.trim().replace(/\/$/, '');
+  const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY!.trim();
   const srHeaders = {
-    apikey: env.SUPABASE_SERVICE_ROLE_KEY!,
-    Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY!}`,
+    apikey: serviceKey,
+    Authorization: `Bearer ${serviceKey}`,
     'Content-Type': 'application/json',
   };
 

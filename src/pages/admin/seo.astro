@@ -339,8 +339,8 @@ function badgeClasses(status: CheckStatus): string {
   const gscStatus = document.getElementById('live-gsc-status');
 
   const TOKEN_KEY = 'bsb_admin_access_token';
-  const supaUrl = form?.dataset.supabaseUrl?.replace(/\/$/, '') || '';
-  const supaAnon = form?.dataset.supabaseAnonKey || '';
+  const supaUrl = (form?.dataset.supabaseUrl || '').trim().replace(/\/$/, '');
+  const supaAnon = (form?.dataset.supabaseAnonKey || '').trim();
 
   function setStatus(text: string, feedbackMsg?: string) {
     if (badge) badge.textContent = text;
