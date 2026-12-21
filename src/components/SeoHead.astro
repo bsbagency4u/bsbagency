@@ -1,0 +1,99 @@
+---
+import JsonLd from './JsonLd.astro';
+import {
+  buildCanonicalUrl,
+  buildRobotsContent,
+  getSiteOrigin,
+  type SeoConfig,
+} from '../lib/seo';
+import { getAnalyticsConfig } from '../lib/analytics';
+import { SITE } from '../data/site';
+
+interface Props extends SeoConfig {}
+
+const {
+  title,
+  description,
+  pathname,
+  noindex = false,
+  nofollow = false,
+  ogTitle = title,
+  ogDescription = description,
+  ogImage = '/images/bsb-logo.jpg',
+  ogType = 'website',
+  twitterCard = 'summary_large_image',
+  locale = 'en_US',
+  publishedTime,
+  modifiedTime,
+  authorName,
+  alternates = [],
+  jsonLd = [],
+} = Astro.props;
+
+const canonicalUrl = buildCanonicalUrl(pathname);
+const origin = getSiteOrigin();
+const resolvedOgImage =
+  ogImage.startsWith('http') || !origin ? ogImage : new URL(ogImage, origin).toString();
+const robotsContent = buildRobotsContent(noindex, nofollow);
+const analytics = getAnalyticsConfig();
+const gscVerification = analytics.gscVerification;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={robotsContent} />
+
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+{alternates.map((alt) => (
+  <link rel="alternate" hreflang={alt.lang} href={alt.url} />
+))}
+
+{gscVerification && <meta name="google-site-verification" content={gscVerification} />}
+
+<!-- Favicon using official BSB Agency logo -->
+<link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+<link rel="apple-touch-icon" href="/favicon.jpg" />
+
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={ogDescription} />
+<meta property="og:site_name" content={SITE.brandName} />
+<meta property="og:locale" content={locale} />
+{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+<meta property="og:image" content={resolvedOgImage} />
+<meta property="og:image:alt" content={`${SITE.brandName} — ${SITE.positioning}`} />
+{publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+{authorName && <meta name="author" content={authorName} />}
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content={twitterCard} />
+<meta name="twitter:title" content={ogTitle} />
+<meta name="twitter:description" content={ogDescription} />
+<meta name="twitter:image" content={resolvedOgImage} />
+
+<!-- Theme color -->
+<meta name="theme-color" content="#078A99" />
+
+<!-- Structured Data (JSON-LD) -->
+{jsonLd.map((entry) => (
+  <JsonLd data={entry} />
+))}
+
+<!-- Optional GA4 / GTM (strictly disabled until valid IDs are configured) -->
+{analytics.ga4Configured && !noindex && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${analytics.ga4Id}`}></script>
+    <script is:inline define:vars={{ ga4Id: analytics.ga4Id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', ga4Id, { anonymize_ip: true });
+    </script>
+  </>
+)}

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import Approach from '../../components/Approach.astro';
+import WhyBsb from '../../components/WhyBsb.astro';
+import { AUTHORS } from '../../data/seo';
+import { buildOrganizationSchema, buildWebPageSchema } from '../../lib/seo';
+
+const pathname = '/about/';
+const title = 'About BSB Agency — Technology. Marketing. Growth.';
+const description =
+  'BSB Agency is a performance marketing and technology solutions company based in India, serving Indian and global businesses with honest execution.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  jsonLd={[buildOrganizationSchema(), buildWebPageSchema({ name: title, description, pathname })]}
+>
+  <Header />
+  <main id="main-content" class="flex-1">
+    <PageHero
+      eyebrow="About BSB Agency"
+      title="Technology. Marketing. Growth."
+      description={description}
+      breadcrumbs={[
+        { name: 'Home', url: '/' },
+        { name: 'About', url: '/about/' },
+      ]}
+      primaryCtaLabel="Contact BSB Agency"
+      primaryCtaHref="/contact/"
+      secondaryCtaLabel="Explore Our Work"
+      secondaryCtaHref="/case-studies/"
+    />
+
+    <WhyBsb />
+    <Approach />
+
+    <section class="py-section-md bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-md">
+        <div class="max-w-2xl">
+          <span class="font-label text-label-md text-light-primary uppercase tracking-wider">
+            Editorial &amp; Team Transparency
+          </span>
+          <h2 class="font-headline text-headline-md-mobile lg:text-headline-md text-light-on-surface mt-gutter-xs">
+            People &amp; Accountability
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+            Individual team profiles and verified credentials will be published here once approved
+            for public listing. We do not publish fictional author bios or stock personas.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          {AUTHORS.map((author) => (
+            <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-title-lg text-light-on-surface">{author.name}</h3>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-outline">
+                  {author.verified ? 'Verified' : 'Organization Attribution'}
+                </span>
+              </div>
+              <p class="font-label text-label-md text-light-primary">{author.role}</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">{author.bio}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

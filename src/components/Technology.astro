@@ -1,0 +1,83 @@
+---
+import Icon from './Icon.astro';
+import { SOFTWARE_CAPABILITIES } from '../data/site';
+---
+
+<section id="custom-software" class="py-section-md lg:py-section-lg bg-light-surface">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+    <div class="lg:col-span-5 flex flex-col gap-gutter-lg reveal">
+      <div>
+        <span class="font-label text-label-md text-light-primary uppercase tracking-wider">
+          Custom Software Engineering
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mt-gutter-sm text-balance">
+          Your Business. Your Workflow. Your Software.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        {SOFTWARE_CAPABILITIES.map((item) => (
+          <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-start gap-gutter-sm hover:border-primary-teal transition-colors duration-state-change">
+            <Icon name={item.icon} class="w-5 h-5 text-primary-teal shrink-0 mt-0.5" />
+            <span class="font-label text-label-lg text-light-on-surface">{item.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div>
+        <a
+          href="/#contact"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary hover:bg-primary-30 transition-colors duration-state-change"
+        >
+          <span class="font-label text-label-lg">Build Your Custom Solution</span>
+          <Icon name="arrow_forward" class="w-4 h-4" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Large Software UI Mockup -->
+    <div class="lg:col-span-7 reveal">
+      <div class="rounded-xl bg-light-surface border border-light-outline-variant ambient-panel-shadow overflow-hidden">
+        <div class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <Icon name="grid_view" class="w-5 h-5 text-primary-teal" />
+            <span class="font-headline text-title-md text-light-on-surface">
+              BSB Operations Platform
+            </span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+              ERP Module
+            </span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary-container font-label text-label-sm text-light-on-primary-container">
+              Role-Based Access
+            </span>
+          </div>
+        </div>
+        <div class="p-gutter-lg grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="rounded-lg bg-light-surface-container-low p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-outline">Module 01</span>
+            <p class="font-title text-title-md text-light-on-surface">Inventory &amp; Supply</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Real-time stock ledger, purchase orders, and supplier portals.
+            </p>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-low p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-outline">Module 02</span>
+            <p class="font-title text-title-md text-light-on-surface">Clinical &amp; HMS</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Patient scheduling, billing desks, and diagnostic workflows.
+            </p>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-low p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-outline">Module 03</span>
+            <p class="font-title text-title-md text-light-on-surface">Payroll &amp; HR</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Attendance sync, automated payslips, and approval chains.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

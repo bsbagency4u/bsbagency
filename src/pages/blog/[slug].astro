@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import { PUBLISHED_BLOG_POSTS, type BlogPost } from '../../data/blog';
+import { AUTHORS } from '../../data/seo';
+import { SERVICE_PAGES } from '../../data/services';
+import {
+  buildBreadcrumbSchema,
+  buildCanonicalUrl,
+  buildOrganizationSchema,
+  getSiteOrigin,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  return PUBLISHED_BLOG_POSTS.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const pathname = `/blog/${post.slug}/`;
+const author = AUTHORS.find((a) => a.id === post.authorId);
+const relatedServices = post.relatedServiceSlugs
+  .map((slug) => SERVICE_PAGES.find((s) => s.slug === slug))
+  .filter(Boolean);
+const relatedPosts = PUBLISHED_BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
+
+const origin = getSiteOrigin();
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Blog', url: '/blog/' },
+  { name: post.title, url: pathname },
+];
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.seoDescription,
+    datePublished: post.publishedAt,
+    ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
+    author: {
+      '@type': 'Organization',
+      name: author?.name ?? 'BSB Agency Editorial Team',
+    },
+    publisher: origin ? { '@id': `${origin}/#organization` } : buildOrganizationSchema(),
+    ...(buildCanonicalUrl(pathname) ? { mainEntityOfPage: buildCanonicalUrl(pathname) } : {}),
+    image: origin ? new URL(post.image, origin).toString() : post.image,
+  },
+];
+if (origin) {
+  jsonLd.push(
+    buildBreadcrumbSchema(
+      breadcrumbs.map((b) => ({ name: b.name, url: new URL(b.url, origin).toString() }))
+    )
+  );
+}
+---
+
+<BaseLayout
+  title={post.seoTitle}
+  description={post.seoDescription}
+  pathname={pathname}
+  ogType="article"
+  ogImage={post.image}
+  publishedTime={post.publishedAt}
+  modifiedTime={post.updatedAt}
+  authorName={author?.name}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="main-content" class="flex-1 bg-light-surface">
+    <article class="max-w-4xl mx-auto px-gutter-lg lg:px-gutter-xl py-section-sm lg:py-section-md flex flex-col gap-gutter-lg">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-gutter-xs font-label text-label-sm">
+        <a href="/" class="text-light-outline hover:text-light-primary">Home</a>
+        <span class="text-neutral-80" aria-hidden="true">/</span>
+        <a href="/blog/" class="text-light-outline hover:text-light-primary">Blog</a>
+        <span class="text-neutral-80" aria-hidden="true">/</span>
+        <span class="text-light-primary" aria-current="page">{post.category}</span>
+      </nav>
+
+      <div class="flex flex-col gap-gutter-md">
+        <span class="inline-flex self-start px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+          {post.category}
+        </span>
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+          {post.title}
+        </h1>
+        <p class="font-body text-body-lg text-light-on-surface-variant">{post.excerpt}</p>
+        <div class="flex flex-wrap items-center gap-gutter-md font-body text-body-sm text-light-outline pt-gutter-xs border-t border-light-outline-variant">
+          <span>By <strong class="text-light-on-surface">{author?.name ?? 'BSB Agency Editorial Team'}</strong></span>
+          <span>Published {post.publishedAt}</span>
+          <span>{post.readingTime}</span>
+        </div>
+      </div>
+
+      <img
+        src={post.image}
+        alt={post.imageAlt}
+        width="1376"
+        height="768"
+        class="w-full h-auto rounded-xl border border-light-outline-variant object-cover aspect-[16/9]"
+      />
+
+      <div class="flex flex-col gap-gutter-lg">
+        {post.sections.map((section) => (
+          <section class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-surface">{section.heading}</h2>
+            {section.paragraphs.map((p) => (
+              <p class="font-body text-body-md text-light-on-surface-variant leading-relaxed">{p}</p>
+            ))}
+            {section.bullets && (
+              <ul class="flex flex-col gap-gutter-xs pl-gutter-sm pt-gutter-xs">
+                {section.bullets.map((b) => (
+                  <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                    <Icon name="check_circle" class="w-4 h-4 text-primary-teal shrink-0 mt-1" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap gap-gutter-xs pt-gutter-md border-t border-light-outline-variant">
+        {post.tags.map((tag) => (
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container font-label text-label-sm text-light-on-primary-container">
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      {relatedServices.length > 0 && (
+        <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <p class="font-label text-label-md text-light-primary uppercase tracking-wider">
+            Related BSB Agency Services
+          </p>
+          <div class="flex flex-wrap gap-gutter-md">
+            {relatedServices.map((svc) => (
+              <a
+                href={`/services/${svc!.slug}/`}
+                class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface hover:text-light-primary"
+              >
+                <span>{svc!.shortLabel}</span>
+                <Icon name="arrow_forward" class="w-4 h-4 text-primary-teal" />
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {relatedPosts.length > 0 && (
+        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-lg text-light-on-surface">More Insights</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            {relatedPosts.map((rp) => (
+              <a
+                href={`/blog/${rp.slug}/`}
+                class="rounded-lg border border-light-outline-variant p-gutter-md hover:border-primary-teal transition-colors"
+              >
+                <span class="font-label text-label-sm text-light-primary">{rp.category}</span>
+                <p class="font-headline text-title-md text-light-on-surface mt-1">{rp.title}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>

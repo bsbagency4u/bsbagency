@@ -1,0 +1,115 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+---
+
+<footer class="bg-dark-surface-container-low text-dark-on-surface border-t border-dark-outline-variant py-section-sm lg:py-section-md">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-xl">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl">
+      <!-- Brand Column -->
+      <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+        <a
+          href="/#home"
+          class="inline-flex self-start items-center bg-ice-blue rounded-md px-gutter-sm py-gutter-xs"
+          aria-label="BSB Agency Home"
+        >
+          <img
+            src="/images/bsb-logo.jpg"
+            alt="BSB Agency Logo"
+            width="40"
+            height="40"
+            loading="lazy"
+            decoding="async"
+            class="h-10 w-auto object-contain"
+          />
+        </a>
+        <p class="font-headline text-title-md text-dark-on-surface">{SITE.positioning}</p>
+        <p class="font-body text-body-sm text-dark-on-surface-variant max-w-xs">
+          Global Performance Marketing and Technology Solutions company based in India.
+        </p>
+        <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+          <a
+            href="/contact/"
+            aria-label="Contact BSB Agency"
+            class="w-9 h-9 rounded-md bg-dark-surface-container border border-dark-outline-variant inline-flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary transition-colors"
+          >
+            <Icon name="mail" class="w-4 h-4" />
+          </a>
+          <a
+            href="/services/international-seo/"
+            aria-label="Global Services"
+            class="w-9 h-9 rounded-md bg-dark-surface-container border border-dark-outline-variant inline-flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary transition-colors"
+          >
+            <Icon name="public" class="w-4 h-4" />
+          </a>
+          <a
+            href="/blog/"
+            aria-label="Insights & Guides"
+            class="w-9 h-9 rounded-md bg-dark-surface-container border border-dark-outline-variant inline-flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary transition-colors"
+          >
+            <Icon name="share" class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+        <p class="font-label text-label-md text-dark-on-surface uppercase tracking-wider mb-gutter-xs">
+          Services
+        </p>
+        <a href="/services/search-engine-optimization/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">SEO Services</a>
+        <a href="/services/local-seo/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">Local SEO</a>
+        <a href="/services/international-seo/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">International SEO</a>
+        <a href="/services/paid-advertising/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">Paid Advertising</a>
+        <a href="/services/social-media-marketing/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">Social Media Marketing</a>
+      </div>
+
+      <!-- Development -->
+      <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+        <p class="font-label text-label-md text-dark-on-surface uppercase tracking-wider mb-gutter-xs">
+          Development
+        </p>
+        <a href="/services/website-development/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">Website Development</a>
+        <a href="/services/mobile-app-development/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">Mobile App Development</a>
+        <a href="/services/custom-software-development/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">Custom Software</a>
+        <a href="/#products" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">Digital Products</a>
+      </div>
+
+      <!-- Insights & Industries -->
+      <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+        <p class="font-label text-label-md text-dark-on-surface uppercase tracking-wider mb-gutter-xs">
+          Insights
+        </p>
+        <a href="/blog/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">Blog &amp; SEO Guides</a>
+        <a href="/case-studies/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">Case Studies</a>
+        <a href="/portfolio/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">Portfolio</a>
+        <a href="/industries/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">Industries</a>
+      </div>
+
+      <!-- Company -->
+      <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+        <p class="font-label text-label-md text-dark-on-surface uppercase tracking-wider mb-gutter-xs">
+          Company
+        </p>
+        <a href="/about/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">About BSB Agency</a>
+        <a href="/contact/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">Contact Us</a>
+        <span class="font-body text-body-sm text-dark-on-surface-variant pt-gutter-xs break-all">
+          {SITE.emailPlaceholder}
+        </span>
+        <span class="font-body text-body-sm text-dark-on-surface-variant">{SITE.locationNote}</span>
+      </div>
+    </div>
+
+    <div class="pt-gutter-lg border-t border-dark-outline-variant flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <p class="font-body text-body-sm text-dark-on-surface-variant">{SITE.copyright}</p>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="/privacy-policy/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">
+          Privacy Policy
+        </a>
+        <a href="/terms-and-conditions/" class="font-body text-body-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors">
+          Terms &amp; Conditions
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

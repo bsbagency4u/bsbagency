@@ -1,0 +1,457 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import {
+  KEYWORD_TO_URL_MAP,
+  LAST_LOCAL_AUDIT,
+  SEO_HEALTH_ITEMS,
+  type CheckStatus,
+} from '../../data/seo';
+import { SERVICE_PAGES } from '../../data/services';
+import { INDUSTRY_PAGES } from '../../data/industries';
+import { PUBLISHED_BLOG_POSTS } from '../../data/blog';
+import { getSiteOrigin } from '../../lib/seo';
+import { getSupabaseConfig } from '../../lib/supabase';
+
+const origin = getSiteOrigin();
+const supabase = getSupabaseConfig();
+
+const PAGE_INVENTORY = [
+  { url: '/', type: 'Core', status: 'Published', schema: 'Organization, WebSite, WebPage, Service' },
+  { url: '/about/', type: 'Core', status: 'Published', schema: 'Organization, WebPage' },
+  { url: '/industries/', type: 'Core', status: 'Published', schema: 'WebPage' },
+  { url: '/portfolio/', type: 'Core', status: 'Published', schema: 'WebPage' },
+  { url: '/case-studies/', type: 'Core', status: 'Published', schema: 'WebPage' },
+  { url: '/blog/', type: 'Core', status: 'Published', schema: 'WebPage' },
+  { url: '/contact/', type: 'Core', status: 'Published', schema: 'WebPage' },
+  { url: '/privacy-policy/', type: 'Legal', status: 'Draft Template', schema: 'WebPage' },
+  { url: '/terms-and-conditions/', type: 'Legal', status: 'Draft Template', schema: 'WebPage' },
+  ...SERVICE_PAGES.map((s) => ({
+    url: `/services/${s.slug}/`,
+    type: s.category,
+    status: 'Published',
+    schema: 'WebPage, Service, BreadcrumbList',
+  })),
+  ...INDUSTRY_PAGES.map((i) => ({
+    url: `/industries/${i.slug}/`,
+    type: 'Industry',
+    status: 'Published',
+    schema: 'WebPage, BreadcrumbList',
+  })),
+  ...PUBLISHED_BLOG_POSTS.map((p) => ({
+    url: `/blog/${p.slug}/`,
+    type: 'Blog',
+    status: 'Published',
+    schema: 'Article, BreadcrumbList',
+  })),
+];
+
+const statusCounts = SEO_HEALTH_ITEMS.reduce<Record<CheckStatus, number>>(
+  (acc, item) => {
+    acc[item.status] += 1;
+    return acc;
+  },
+  { Passed: 0, 'Needs Attention': 0, Failed: 0, 'Not Configured': 0, 'Data Unavailable': 0 }
+);
+
+function badgeClasses(status: CheckStatus): string {
+  switch (status) {
+    case 'Passed':
+      return 'bg-light-primary-container text-light-on-primary-container border-light-outline-variant';
+    case 'Needs Attention':
+      return 'bg-light-secondary-container text-light-on-secondary-container border-secondary-80';
+    case 'Failed':
+      return 'bg-neutral-10 text-white border-neutral-20';
+    case 'Not Configured':
+      return 'bg-neutral-95 text-neutral-30 border-neutral-80';
+    case 'Data Unavailable':
+      return 'bg-light-surface-container text-light-outline border-light-outline-variant';
+  }
+}
+---
+
+<BaseLayout
+  title="SEO & Content Dashboard — BSB Agency (Internal)"
+  description="Internal SEO health audit, page inventory, keyword-to-URL map, and integration readiness status for BSB Agency."
+  pathname="/admin/seo"
+  noindex={true}
+  nofollow={true}
+>
+  <Header />
+  <main id="main-content" class="flex-1 bg-light-surface-container-low py-section-sm lg:py-section-md">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Security Notice & Supabase Auth Gate -->
+      <div class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-title-lg text-light-on-surface">
+              Admin Authentication &amp; Live Data Gate
+            </h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Private leads, live SEO CMS writes, and Search Console queries are strictly protected
+              by server-side JWT verification in <code>worker/index.ts</code> + <code>public.admin_users</code>.
+              <code>noindex</code> alone is never authentication.
+            </p>
+          </div>
+          <span
+            id="auth-status-badge"
+            class="px-gutter-md py-gutter-xs rounded-full border font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container border-secondary-80"
+          >
+            {supabase.isConfigured ? 'Signed Out' : 'Activation Pending'}
+          </span>
+        </div>
+
+        <form
+          id="admin-login-form"
+          class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm items-end"
+          data-supabase-url={supabase.url}
+          data-supabase-anon-key={supabase.anonKey}
+          novalidate
+        >
+          <div>
+            <label for="admin-email" class="block font-label text-label-sm text-light-on-surface mb-1">Admin Email</label>
+            <input
+              id="admin-email"
+              type="email"
+              autocomplete="username"
+              placeholder="admin@company.com"
+              class="w-full rounded-md border border-light-outline-variant px-gutter-md py-2 font-body text-body-sm"
+            />
+          </div>
+          <div>
+            <label for="admin-password" class="block font-label text-label-sm text-light-on-surface mb-1">Password</label>
+            <input
+              id="admin-password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full rounded-md border border-light-outline-variant px-gutter-md py-2 font-body text-body-sm"
+            />
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button
+              type="submit"
+              class="flex-1 px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:bg-primary-30 cursor-pointer"
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              id="admin-logout-btn"
+              hidden
+              class="px-gutter-md py-2 rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container cursor-pointer"
+            >
+              Sign Out
+            </button>
+          </div>
+        </form>
+
+        <p id="admin-auth-feedback" hidden class="font-body text-body-sm text-light-on-surface-variant" role="status"></p>
+
+        <!-- Protected live data panel (hidden until verified admin JWT succeeds) -->
+        <div id="admin-live-panel" hidden class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md">
+              <p class="font-label text-label-sm text-light-outline">Live Leads (Supabase)</p>
+              <p id="live-leads-count" class="font-display text-headline-sm text-light-on-surface tabular-nums mt-1">—</p>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md">
+              <p class="font-label text-label-sm text-light-outline">SEO CMS Records</p>
+              <p id="live-seo-count" class="font-display text-headline-sm text-light-on-surface tabular-nums mt-1">—</p>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md">
+              <p class="font-label text-label-sm text-light-outline">Search Console API</p>
+              <p id="live-gsc-status" class="font-label text-label-lg text-light-primary mt-2">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Header -->
+      <div class="rounded-xl bg-dark-surface text-dark-on-surface border border-dark-outline-variant p-gutter-lg lg:p-gutter-xl relative overflow-hidden dark-panel-shadow">
+        <div class="h-1 w-full iridescent-line absolute top-0 left-0" aria-hidden="true"></div>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+          <div>
+            <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-primary">
+              Internal View • noindex, nofollow
+            </span>
+            <h1 class="font-display text-headline-lg-mobile lg:text-display-lg text-dark-on-surface mt-gutter-sm">
+              SEO &amp; Search Visibility Dashboard
+            </h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant mt-gutter-xs max-w-2xl">
+              Live static inventory across {PAGE_INVENTORY.length} indexable routes. Unconnected
+              external APIs (GSC, GA4, Supabase live sync) are explicitly labeled.
+            </p>
+          </div>
+          <div class="flex flex-col gap-1 text-left lg:text-right font-body text-body-sm text-dark-on-surface-variant">
+            <span>Last local audit: <strong class="text-dark-on-surface">{LAST_LOCAL_AUDIT}</strong></span>
+            <span>
+              Indexable pages: <strong class="text-dark-primary">{PAGE_INVENTORY.length}</strong>
+            </span>
+            <span>
+              PUBLIC_SITE_URL:{' '}
+              <strong class={origin ? 'text-dark-primary' : 'text-dark-secondary'}>
+                {origin ?? 'Not Configured'}
+              </strong>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Summary Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
+        {(Object.entries(statusCounts) as Array<[CheckStatus, number]>).map(([label, count]) => (
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-outline">{label}</span>
+            <span class="font-display text-headline-md text-light-on-surface tabular-nums">{count}</span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Page SEO Manager Inventory -->
+      <section class="flex flex-col gap-gutter-md" aria-labelledby="page-inventory-heading">
+        <div class="flex items-center justify-between flex-wrap gap-gutter-sm">
+          <h2 id="page-inventory-heading" class="font-headline text-headline-md-mobile lg:text-headline-md text-light-on-surface">
+            Page SEO Inventory ({PAGE_INVENTORY.length} Routes)
+          </h2>
+          <span class="font-label text-label-sm text-light-outline">
+            Backed by supabase/migrations/20261221_seo_cms_foundation.sql (blueprint)
+          </span>
+        </div>
+
+        <div class="rounded-xl bg-light-surface border border-light-outline-variant overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[700px]">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface">URL</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface">Category</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface">Content Status</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface">JSON-LD Schema</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+              {PAGE_INVENTORY.map((row) => (
+                <tr>
+                  <td class="px-gutter-md py-2.5 font-mono text-xs text-light-primary">
+                    <a href={row.url} class="hover:underline">{row.url}</a>
+                  </td>
+                  <td class="px-gutter-md py-2.5 text-light-on-surface-variant">{row.type}</td>
+                  <td class="px-gutter-md py-2.5 text-light-on-surface">{row.status}</td>
+                  <td class="px-gutter-md py-2.5 text-light-outline">{row.schema}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 14-Section Health Checklist -->
+      <section class="flex flex-col gap-gutter-md" aria-labelledby="health-checklist-heading">
+        <div class="flex items-center justify-between flex-wrap gap-gutter-sm">
+          <h2 id="health-checklist-heading" class="font-headline text-headline-md-mobile lg:text-headline-md text-light-on-surface">
+            Technical SEO &amp; Integration Status
+          </h2>
+          <span class="font-label text-label-sm text-light-outline">
+            No fabricated rankings or external API data
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          {SEO_HEALTH_ITEMS.map((item) => (
+            <article class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-title-md text-light-on-surface">{item.section}</h3>
+                  <span
+                    class={`shrink-0 px-gutter-sm py-gutter-xs rounded-full border font-label text-label-sm ${badgeClasses(item.status)}`}
+                  >
+                    {item.status}
+                  </span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">{item.detail}</p>
+              </div>
+              <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-1 font-body text-body-sm">
+                <span class="text-light-on-surface">
+                  <strong>Next:</strong> {item.actionRequired}
+                </span>
+                <span class="text-light-outline">Source: {item.dataSource}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Keyword-to-URL Map -->
+      <section class="flex flex-col gap-gutter-md" aria-labelledby="keyword-map-heading">
+        <div>
+          <h2 id="keyword-map-heading" class="font-headline text-headline-md-mobile lg:text-headline-md text-light-on-surface">
+            Keyword-to-URL Strategy Map
+          </h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1">
+            Research themes only — validate actual search volume and competition in Google Search
+            Console / Keyword Planner before expanding pages.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-light-surface border border-light-outline-variant overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface">Theme</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface">Scope</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface">Intent</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface">Target URL</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface">Status</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface">Priority</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant font-body text-body-sm">
+              {KEYWORD_TO_URL_MAP.map((row) => (
+                <tr>
+                  <td class="px-gutter-md py-3 text-light-on-surface font-medium">{row.theme}</td>
+                  <td class="px-gutter-md py-3 text-light-on-surface-variant">{row.scope}</td>
+                  <td class="px-gutter-md py-3 text-light-on-surface-variant capitalize">{row.intent}</td>
+                  <td class="px-gutter-md py-3 font-mono text-xs text-light-primary">{row.targetUrl}</td>
+                  <td class="px-gutter-md py-3 text-light-on-surface-variant">{row.pageStatus}</td>
+                  <td class="px-gutter-md py-3 text-light-on-surface capitalize">{row.priority}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('admin-login-form') as HTMLFormElement | null;
+  const emailInput = document.getElementById('admin-email') as HTMLInputElement | null;
+  const passInput = document.getElementById('admin-password') as HTMLInputElement | null;
+  const logoutBtn = document.getElementById('admin-logout-btn');
+  const badge = document.getElementById('auth-status-badge');
+  const feedback = document.getElementById('admin-auth-feedback');
+  const livePanel = document.getElementById('admin-live-panel');
+  const leadsCount = document.getElementById('live-leads-count');
+  const seoCount = document.getElementById('live-seo-count');
+  const gscStatus = document.getElementById('live-gsc-status');
+
+  const TOKEN_KEY = 'bsb_admin_access_token';
+  const supaUrl = form?.dataset.supabaseUrl?.replace(/\/$/, '') || '';
+  const supaAnon = form?.dataset.supabaseAnonKey || '';
+
+  function setStatus(text: string, feedbackMsg?: string) {
+    if (badge) badge.textContent = text;
+    if (feedback) {
+      if (feedbackMsg) {
+        feedback.textContent = feedbackMsg;
+        feedback.removeAttribute('hidden');
+      } else {
+        feedback.setAttribute('hidden', '');
+      }
+    }
+  }
+
+  function clearSession(msg?: string) {
+    sessionStorage.removeItem(TOKEN_KEY);
+    livePanel?.setAttribute('hidden', '');
+    logoutBtn?.setAttribute('hidden', '');
+    setStatus('Signed Out', msg);
+  }
+
+  async function loadProtectedData(token: string) {
+    const headers = { Authorization: `Bearer ${token}` };
+    const meRes = await fetch('/api/admin/me', { headers });
+    if (meRes.status === 401) {
+      clearSession('Session expired or invalid. Please sign in again.');
+      return;
+    }
+    if (meRes.status === 403) {
+      clearSession('Authenticated, but this account is not listed in public.admin_users.');
+      return;
+    }
+    if (!meRes.ok) {
+      setStatus('Backend Pending', 'Admin API returned unavailable (deploy Worker with Supabase secrets).');
+      return;
+    }
+
+    livePanel?.removeAttribute('hidden');
+    logoutBtn?.removeAttribute('hidden');
+    setStatus('Verified Admin');
+
+    const [leadsRes, seoRes, gscRes] = await Promise.all([
+      fetch('/api/admin/leads', { headers }),
+      fetch('/api/admin/seo', { headers }),
+      fetch('/api/admin/gsc', { headers }),
+    ]);
+
+    if (leadsRes.ok) {
+      const data = (await leadsRes.json()) as { leads?: unknown[] };
+      if (leadsCount) leadsCount.textContent = String(data.leads?.length ?? 0);
+    }
+    if (seoRes.ok) {
+      const data = (await seoRes.json()) as { pages?: unknown[] };
+      if (seoCount) seoCount.textContent = String(data.pages?.length ?? 0);
+    }
+    if (gscStatus) {
+      const gscJson = (await gscRes.json().catch(() => ({}))) as { status?: string };
+      gscStatus.textContent = gscJson.status || (gscRes.ok ? 'Connected' : 'Not Configured');
+    }
+  }
+
+  const existingToken = sessionStorage.getItem(TOKEN_KEY);
+  if (existingToken) {
+    void loadProtectedData(existingToken);
+  }
+
+  logoutBtn?.addEventListener('click', () => {
+    clearSession('Signed out cleanly.');
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!supaUrl || !supaAnon) {
+      setStatus(
+        'Activation Pending',
+        'PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY are required to sign in.'
+      );
+      return;
+    }
+
+    const email = emailInput?.value.trim() || '';
+    const password = passInput?.value || '';
+    if (!email || !password) {
+      setStatus('Signed Out', 'Please enter both email and password.');
+      return;
+    }
+
+    try {
+      const res = await fetch(`${supaUrl}/auth/v1/token?grant_type=password`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: supaAnon,
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        access_token?: string;
+        error_description?: string;
+      };
+
+      if (!res.ok || !data.access_token) {
+        setStatus('Signed Out', data.error_description || 'Invalid credentials.');
+        return;
+      }
+
+      sessionStorage.setItem(TOKEN_KEY, data.access_token);
+      if (passInput) passInput.value = '';
+      await loadProtectedData(data.access_token);
+    } catch {
+      setStatus('Signed Out', 'Unable to reach Supabase Auth endpoint.');
+    }
+  });
+</script>

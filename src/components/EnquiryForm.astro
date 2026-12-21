@@ -1,0 +1,274 @@
+---
+interface Props {
+  heading?: string;
+  subheading?: string;
+  defaultService?: string;
+  formId?: string;
+}
+
+const {
+  heading = 'Discuss Your Project',
+  subheading = 'Share your goals and requirements. Our team will respond with practical next steps.',
+  defaultService = 'SEO Services',
+  formId = 'bsb-enquiry-form',
+} = Astro.props;
+
+const serviceOptions = [
+  'SEO Services',
+  'Local SEO',
+  'International SEO',
+  'Social Media Marketing',
+  'Paid Advertising (Google & Meta Ads)',
+  'Google Business Profile Management',
+  'Content Marketing',
+  'Website Development',
+  'Mobile App Development',
+  'Custom Software Development',
+  'Digital Products / SaaS',
+];
+---
+
+<div class="rounded-xl bg-light-surface border border-light-outline-variant ambient-panel-shadow overflow-hidden">
+  <div class="h-1 w-full iridescent-line" aria-hidden="true"></div>
+  <div class="p-gutter-lg lg:p-gutter-xl">
+    <h2 class="font-headline text-headline-sm text-light-on-surface">{heading}</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs mb-gutter-lg">
+      {subheading}
+    </p>
+
+    <form id={formId} data-enquiry-form class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" novalidate>
+      <!-- Honeypot spam protection (hidden from real users) -->
+      <div class="hidden" aria-hidden="true">
+        <label for={`${formId}-company-site`}>Leave this field empty</label>
+        <input id={`${formId}-company-site`} name="company_website_hp" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div>
+        <label for={`${formId}-name`} class="block font-label text-label-md text-light-on-surface mb-1">
+          Full Name *
+        </label>
+        <input
+          id={`${formId}-name`}
+          name="name"
+          type="text"
+          required
+          autocomplete="name"
+          placeholder="Your full name"
+          class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-neutral-50 focus:border-primary-teal focus:outline-none focus:ring-2 focus:ring-primary-teal/20"
+        />
+      </div>
+
+      <div>
+        <label for={`${formId}-business`} class="block font-label text-label-md text-light-on-surface mb-1">
+          Business Name
+        </label>
+        <input
+          id={`${formId}-business`}
+          name="business_name"
+          type="text"
+          autocomplete="organization"
+          placeholder="Company or organization"
+          class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-neutral-50 focus:border-primary-teal focus:outline-none focus:ring-2 focus:ring-primary-teal/20"
+        />
+      </div>
+
+      <div>
+        <label for={`${formId}-email`} class="block font-label text-label-md text-light-on-surface mb-1">
+          Work Email *
+        </label>
+        <input
+          id={`${formId}-email`}
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@company.com"
+          class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-neutral-50 focus:border-primary-teal focus:outline-none focus:ring-2 focus:ring-primary-teal/20"
+        />
+      </div>
+
+      <div>
+        <label for={`${formId}-phone`} class="block font-label text-label-md text-light-on-surface mb-1">
+          Phone Number
+        </label>
+        <input
+          id={`${formId}-phone`}
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          placeholder="+91 or international number"
+          class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-neutral-50 focus:border-primary-teal focus:outline-none focus:ring-2 focus:ring-primary-teal/20"
+        />
+      </div>
+
+      <div>
+        <label for={`${formId}-service`} class="block font-label text-label-md text-light-on-surface mb-1">
+          Required Service *
+        </label>
+        <select
+          id={`${formId}-service`}
+          name="service"
+          required
+          class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-primary-teal focus:outline-none focus:ring-2 focus:ring-primary-teal/20"
+        >
+          {serviceOptions.map((opt) => (
+            <option value={opt} selected={opt === defaultService}>{opt}</option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label for={`${formId}-method`} class="block font-label text-label-md text-light-on-surface mb-1">
+          Preferred Contact Method
+        </label>
+        <select
+          id={`${formId}-method`}
+          name="contact_method"
+          class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-primary-teal focus:outline-none focus:ring-2 focus:ring-primary-teal/20"
+        >
+          <option value="Email">Email</option>
+          <option value="Phone Call">Phone Call</option>
+          <option value="Video Meeting">Video Meeting</option>
+        </select>
+      </div>
+
+      <div class="sm:col-span-2">
+        <label for={`${formId}-website`} class="block font-label text-label-md text-light-on-surface mb-1">
+          Website URL (Optional)
+        </label>
+        <input
+          id={`${formId}-website`}
+          name="website_url"
+          type="url"
+          placeholder="https://yourwebsite.com"
+          class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-neutral-50 focus:border-primary-teal focus:outline-none focus:ring-2 focus:ring-primary-teal/20"
+        />
+      </div>
+
+      <div class="sm:col-span-2">
+        <label for={`${formId}-requirements`} class="block font-label text-label-md text-light-on-surface mb-1">
+          Project Requirements *
+        </label>
+        <textarea
+          id={`${formId}-requirements`}
+          name="requirements"
+          rows="4"
+          required
+          placeholder="Briefly outline your business goals, target markets, timeline, or technical requirements..."
+          class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-neutral-50 focus:border-primary-teal focus:outline-none focus:ring-2 focus:ring-primary-teal/20 resize-y"
+        ></textarea>
+      </div>
+
+      <div class="sm:col-span-2" data-enquiry-feedback hidden role="status" aria-live="polite"></div>
+
+      <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs">
+        <p class="font-body text-body-sm text-light-outline max-w-md">
+          Protected by server-side validation, honeypot trap, IP rate limiting, and duplicate
+          submission checks via <code>POST /api/leads</code>.
+        </p>
+        <button
+          type="submit"
+          data-enquiry-submit
+          class="inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary hover:bg-primary-30 font-label text-label-lg cursor-pointer transition-colors duration-state-change shrink-0 disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          Request a Quote
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]');
+  const okClass =
+    'sm:col-span-2 rounded-md px-gutter-md py-3 font-body text-body-sm bg-light-primary-container text-light-on-primary-container border border-light-outline-variant';
+  const warnClass =
+    'sm:col-span-2 rounded-md px-gutter-md py-3 font-body text-body-sm bg-light-secondary-container text-light-on-secondary-container border border-secondary-80';
+
+  forms.forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const feedback = form.querySelector<HTMLElement>('[data-enquiry-feedback]');
+      const submitBtn = form.querySelector<HTMLButtonElement>('[data-enquiry-submit]');
+      if (!feedback) return;
+
+      const data = new FormData(form);
+      // Client-side honeypot short-circuit (also enforced server-side)
+      if (String(data.get('company_website_hp') ?? '').trim()) {
+        return;
+      }
+
+      const name = String(data.get('name') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const website = String(data.get('website_url') ?? '').trim();
+      const requirements = String(data.get('requirements') ?? '').trim();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      let urlOk = true;
+      if (website) {
+        try {
+          const parsed = new URL(website);
+          urlOk = parsed.protocol === 'http:' || parsed.protocol === 'https:';
+        } catch {
+          urlOk = false;
+        }
+      }
+
+      if (!name || !emailOk || requirements.length < 10 || !urlOk) {
+        feedback.textContent = !urlOk
+          ? 'Please enter a valid website URL (starting with https://) or leave it blank.'
+          : 'Please complete your name, a valid email address, and project requirements (at least 10 characters).';
+        feedback.className = warnClass;
+        feedback.removeAttribute('hidden');
+        return;
+      }
+
+      const payload = {
+        name,
+        business_name: String(data.get('business_name') ?? '').trim(),
+        email,
+        phone: String(data.get('phone') ?? '').trim(),
+        service: String(data.get('service') ?? ''),
+        contact_method: String(data.get('contact_method') ?? 'Email'),
+        website_url: website,
+        requirements,
+        company_website_hp: String(data.get('company_website_hp') ?? ''),
+        source_pathname: window.location.pathname,
+      };
+
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const res = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        const json = (await res.json().catch(() => ({}))) as { error?: string; message?: string; code?: string };
+
+        if (res.ok) {
+          feedback.textContent = json.message || `Thank you, ${name}. Your enquiry has been submitted.`;
+          feedback.className = okClass;
+          feedback.removeAttribute('hidden');
+          form.reset();
+        } else if (res.status === 503 || res.status === 404) {
+          feedback.textContent =
+            'Your enquiry passed validation, but live submission is pending backend activation (deploy with Cloudflare Worker secrets SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY).';
+          feedback.className = warnClass;
+          feedback.removeAttribute('hidden');
+        } else {
+          feedback.textContent = json.error || 'Could not submit enquiry. Please check your details and try again.';
+          feedback.className = warnClass;
+          feedback.removeAttribute('hidden');
+        }
+      } catch {
+        feedback.textContent =
+          'Your enquiry passed validation locally, but the server endpoint is unreachable in this preview environment.';
+        feedback.className = warnClass;
+        feedback.removeAttribute('hidden');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  });
+</script>

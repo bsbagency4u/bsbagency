@@ -1,0 +1,55 @@
+---
+import { CASE_STUDIES } from '../data/site';
+---
+
+<section
+  id="case-studies"
+  class="py-section-md lg:py-section-lg bg-light-surface-container-low border-t border-light-outline-variant"
+>
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl">
+    <div class="max-w-2xl mb-gutter-xl reveal">
+      <span class="font-label text-label-md text-light-primary uppercase tracking-wider">
+        Case Studies
+      </span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mt-gutter-sm text-balance">
+        Real Challenges. Thoughtful Solutions.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+      {CASE_STUDIES.map((study) => (
+        <article class="reveal h-full rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between hover:border-primary-teal transition-colors duration-state-change">
+          <div>
+            <img
+              src={study.image}
+              alt={study.imageAlt}
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-48 object-cover"
+            />
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span
+                  class={`px-gutter-md py-gutter-xs rounded-full font-label text-label-sm ${
+                    study.tone === 'secondary'
+                      ? 'bg-light-secondary-container text-light-on-secondary-container'
+                      : 'bg-light-primary-container text-light-on-primary-container'
+                  }`}
+                >
+                  {study.category}
+                </span>
+                <span class="font-label text-label-sm text-light-outline">{study.statusLabel}</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface">{study.title}</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                {study.description}
+              </p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

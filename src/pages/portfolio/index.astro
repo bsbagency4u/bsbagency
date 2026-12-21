@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import { CASE_STUDIES } from '../../data/site';
+import { buildWebPageSchema } from '../../lib/seo';
+
+const pathname = '/portfolio/';
+const title = 'Portfolio & Solution Architecture — BSB Agency';
+const description =
+  'Representative performance marketing, custom software, and web development solution frameworks delivered by BSB Agency.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  jsonLd={[buildWebPageSchema({ name: title, description, pathname })]}
+>
+  <Header />
+  <main id="main-content" class="flex-1">
+    <PageHero
+      eyebrow="Portfolio"
+      title="Selected Solution Frameworks"
+      description="Representative architecture previews from our core verticals. Verified live client projects and screenshots are added only after client disclosure approval."
+      breadcrumbs={[
+        { name: 'Home', url: '/' },
+        { name: 'Portfolio', url: '/portfolio/' },
+      ]}
+      primaryCtaLabel="Discuss Your Project"
+      primaryCtaHref="/contact/"
+    />
+
+    <section class="py-section-md lg:py-section-lg bg-light-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+        {CASE_STUDIES.map((item) => (
+          <article class="rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+            <img
+              src={item.image}
+              alt={item.imageAlt}
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-52 object-cover"
+            />
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                  {item.category}
+                </span>
+                <span class="font-label text-label-sm text-light-outline">{item.statusLabel}</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-light-on-surface">{item.title}</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

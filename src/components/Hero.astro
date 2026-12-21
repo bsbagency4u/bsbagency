@@ -1,0 +1,111 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section
+  id="home"
+  class="relative overflow-hidden bg-light-surface py-section-sm lg:py-section-lg border-b border-light-outline-variant"
+>
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+    <!-- Left Copy Column -->
+    <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+      <span
+        role="status"
+        class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-primary-container border border-light-outline-variant text-light-on-primary-container"
+      >
+        <span class="w-2 h-2 rounded-full bg-primary-teal" aria-hidden="true"></span>
+        <span class="font-label text-label-md">Technology. Marketing. Growth.</span>
+      </span>
+
+      <h1 class="font-display text-display-xl-mobile lg:text-display-xl text-light-on-surface text-balance">
+        We Build. We Market. We Scale.
+      </h1>
+
+      <p class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty">
+        Helping ambitious businesses accelerate growth through performance-driven marketing,
+        intelligent software and scalable digital solutions.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+        <a
+          href="/#contact"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary hover:bg-primary-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal transition-colors duration-state-change"
+        >
+          <span class="font-label text-label-lg">Let&apos;s Talk Growth</span>
+          <Icon name="arrow_forward" class="w-4 h-4" />
+        </a>
+
+        <a
+          href="/#capabilities"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal transition-colors duration-state-change"
+        >
+          <span class="font-label text-label-lg">Explore Our Solutions</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Visual Composition: 3D Infinity Sculpture + Floating UI Panels -->
+    <div class="lg:col-span-6 relative">
+      <div class="relative rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md lg:p-gutter-lg ambient-panel-shadow">
+        <img
+          src="/images/hero-infinity.png"
+          alt="3D iridescent metallic cyan, teal, and violet infinity-inspired abstract sculpture"
+          width="1200"
+          height="896"
+          fetchpriority="high"
+          decoding="async"
+          class="w-full h-auto rounded-lg object-cover aspect-[4/3]"
+        />
+
+        <!-- Floating UI Panel 1: Campaign Analytics -->
+        <div class="animate-float-panel mt-gutter-md sm:mt-0 sm:absolute sm:-bottom-4 sm:left-2 lg:-bottom-6 lg:-left-6 bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md ambient-panel-shadow w-full sm:w-64">
+          <div class="flex items-center justify-between mb-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface">Acquisition Funnel</span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+              Live Sync
+            </span>
+          </div>
+          <svg viewBox="0 0 200 56" class="w-full h-12" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroCurve" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#078A99"></stop>
+                <stop offset="100%" stop-color="#7C3AED"></stop>
+              </linearGradient>
+            </defs>
+            <path
+              d="M4 46 C 36 44, 52 28, 84 30 C 116 32, 138 14, 196 8"
+              fill="none"
+              stroke="url(#heroCurve)"
+              stroke-width="3"
+              stroke-linecap="round"
+            ></path>
+            <circle cx="196" cy="8" r="4" fill="#7C3AED"></circle>
+          </svg>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+            <span class="font-body text-body-sm text-light-outline">Google &amp; Meta</span>
+            <span class="font-label text-label-sm text-light-primary">Attribution Ready</span>
+          </div>
+        </div>
+
+        <!-- Floating UI Panel 2: Software & Cloud -->
+        <div class="animate-float-panel-delayed mt-gutter-md sm:mt-0 sm:absolute sm:-top-4 sm:right-2 lg:-top-5 lg:-right-5 bg-dark-surface text-dark-on-surface border border-dark-outline-variant rounded-lg p-gutter-md dark-panel-shadow w-full sm:w-60">
+          <div class="flex items-center gap-gutter-sm mb-gutter-sm">
+            <Icon name="deployed_code" class="w-5 h-5 text-dark-primary" />
+            <span class="font-label text-label-md text-dark-on-surface">Software Systems</span>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container font-label text-label-sm text-dark-on-surface-variant">
+              ERP &amp; CRM
+            </span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container font-label text-label-sm text-dark-on-surface-variant">
+              Cloud APIs
+            </span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container font-label text-label-sm text-dark-primary">
+              Automation
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

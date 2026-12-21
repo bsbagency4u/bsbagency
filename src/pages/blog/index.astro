@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { PUBLISHED_BLOG_POSTS } from '../../data/blog';
+import { AUTHORS } from '../../data/seo';
+import { buildWebPageSchema } from '../../lib/seo';
+
+const pathname = '/blog/';
+const title = 'Blog & SEO Guides — Practical Digital Growth Insights | BSB Agency';
+const description =
+  'Practical, factual guides on technical SEO, multi-market search architecture, performance marketing, and modern web engineering.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  jsonLd={[buildWebPageSchema({ name: title, description, pathname })]}
+>
+  <Header />
+  <main id="main-content" class="flex-1">
+    <PageHero
+      eyebrow="Insights • Blog & SEO Guides"
+      title="Practical Guides Built on Real Implementation"
+      description={description}
+      breadcrumbs={[
+        { name: 'Home', url: '/' },
+        { name: 'Blog', url: '/blog/' },
+      ]}
+      primaryCtaLabel="Explore Case Studies"
+      primaryCtaHref="/case-studies/"
+      secondaryCtaLabel="SEO Services"
+      secondaryCtaHref="/services/search-engine-optimization/"
+    />
+
+    <section class="py-section-md lg:py-section-lg bg-light-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+        {PUBLISHED_BLOG_POSTS.map((post) => {
+          const author = AUTHORS.find((a) => a.id === post.authorId);
+          return (
+            <article class="rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between hover:border-primary-teal transition-colors">
+              <div>
+                <img
+                  src={post.image}
+                  alt={post.imageAlt}
+                  width="1376"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-52 object-cover"
+                />
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+                      {post.category}
+                    </span>
+                    <span class="font-label text-label-sm text-light-outline">
+                      {post.publishedAt} • {post.readingTime}
+                    </span>
+                  </div>
+                  <h2 class="font-headline text-headline-sm text-light-on-surface">
+                    <a href={`/blog/${post.slug}/`} class="hover:text-light-primary transition-colors">
+                      {post.title}
+                    </a>
+                  </h2>
+                  <p class="font-body text-body-md text-light-on-surface-variant">{post.excerpt}</p>
+                </div>
+              </div>
+              <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span class="font-body text-body-sm text-light-outline">
+                  By {author?.name ?? 'BSB Agency Editorial Team'}
+                </span>
+                <a
+                  href={`/blog/${post.slug}/`}
+                  class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary"
+                >
+                  <span>Read Article</span>
+                  <Icon name="arrow_forward" class="w-4 h-4" />
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

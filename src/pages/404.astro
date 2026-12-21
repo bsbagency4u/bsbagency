@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — BSB Agency"
+  description="The requested page could not be found on BSB Agency."
+  pathname="/404"
+  noindex={true}
+  nofollow={true}
+>
+  <Header />
+  <main id="main-content" class="flex-1 flex items-center justify-center px-gutter-lg py-section-lg bg-light-surface">
+    <div class="max-w-lg text-center flex flex-col items-center gap-gutter-md">
+      <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container border border-light-outline-variant font-label text-label-md text-light-on-primary-container">
+        404 — Page Not Found
+      </span>
+      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface">
+        This page isn&apos;t available yet.
+      </h1>
+      <p class="font-body text-body-md text-light-on-surface-variant">
+        We&apos;re currently launching our new homepage experience. Return home to explore our
+        services, products, and approach.
+      </p>
+      <a
+        href="/"
+        class="mt-gutter-sm inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary hover:bg-primary-30 transition-colors duration-state-change"
+      >
+        <span class="font-label text-label-lg">Back to Homepage</span>
+        <Icon name="arrow_forward" class="w-4 h-4" />
+      </a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

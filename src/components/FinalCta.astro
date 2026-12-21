@@ -1,0 +1,222 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section
+  id="contact"
+  class="bg-dark-surface text-dark-on-surface py-section-md lg:py-section-lg relative overflow-hidden"
+>
+  <div class="h-1 w-full iridescent-line absolute top-0 left-0" aria-hidden="true"></div>
+  <div class="max-w-4xl mx-auto px-gutter-lg lg:px-gutter-xl text-center flex flex-col items-center gap-gutter-lg reveal">
+    <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface text-balance">
+      Ready to Move Your Business Forward?
+    </h2>
+    <p class="font-body text-body-lg text-dark-on-surface-variant max-w-2xl text-pretty">
+      Let&apos;s create smarter digital experiences and meaningful business growth together.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+      <button
+        type="button"
+        data-open-inquiry="Start a Project"
+        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-dark-primary text-dark-on-primary hover:bg-primary-80 transition-colors duration-state-change cursor-pointer"
+      >
+        <span class="font-label text-label-lg">Start a Project</span>
+      </button>
+      <button
+        type="button"
+        data-open-inquiry="Talk to Our Team"
+        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer"
+      >
+        <span class="font-label text-label-lg">Talk to Our Team</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Lightweight Inquiry Modal (Client-side validation; backend pending Supabase/email wiring) -->
+<div
+  id="inquiry-modal"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="inquiry-modal-title"
+  class="fixed inset-0 z-[70] flex items-center justify-center p-gutter-md bg-neutral-10/65 backdrop-blur-xs"
+>
+  <div class="w-full max-w-lg rounded-xl bg-light-surface border border-light-outline-variant ambient-panel-shadow overflow-hidden">
+    <div class="h-1 w-full iridescent-line" aria-hidden="true"></div>
+    <div class="p-gutter-lg lg:p-gutter-xl">
+      <div class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+        <div>
+          <p class="font-label text-label-md text-light-primary uppercase tracking-wider">
+            Project Inquiry
+          </p>
+          <h3 id="inquiry-modal-title" class="font-headline text-headline-sm text-light-on-surface mt-1">
+            Start a Project
+          </h3>
+        </div>
+        <button
+          type="button"
+          id="close-inquiry-modal"
+          aria-label="Close inquiry dialog"
+          class="w-9 h-9 rounded-md bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high inline-flex items-center justify-center cursor-pointer transition-colors"
+        >
+          <Icon name="close" class="w-4 h-4" />
+        </button>
+      </div>
+
+      <form id="inquiry-form" class="flex flex-col gap-gutter-md" novalidate>
+        <div>
+          <label for="inq-name" class="block font-label text-label-md text-light-on-surface mb-1">
+            Full Name *
+          </label>
+          <input
+            id="inq-name"
+            name="name"
+            type="text"
+            required
+            placeholder="Your name"
+            class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-neutral-50 focus:border-primary-teal focus:outline-none focus:ring-2 focus:ring-primary-teal/20"
+          />
+        </div>
+
+        <div>
+          <label for="inq-email" class="block font-label text-label-md text-light-on-surface mb-1">
+            Work Email *
+          </label>
+          <input
+            id="inq-email"
+            name="email"
+            type="email"
+            required
+            placeholder="you@company.com"
+            class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-neutral-50 focus:border-primary-teal focus:outline-none focus:ring-2 focus:ring-primary-teal/20"
+          />
+        </div>
+
+        <div>
+          <label for="inq-service" class="block font-label text-label-md text-light-on-surface mb-1">
+            Area of Interest
+          </label>
+          <select
+            id="inq-service"
+            name="service"
+            class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-primary-teal focus:outline-none focus:ring-2 focus:ring-primary-teal/20"
+          >
+            <option value="Performance Marketing">Performance Marketing</option>
+            <option value="Custom Software & ERP/CRM">Custom Software &amp; ERP/CRM</option>
+            <option value="Website & Mobile Apps">Website &amp; Mobile Apps</option>
+            <option value="Digital Products / SaaS">Digital Products / SaaS</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="inq-message" class="block font-label text-label-md text-light-on-surface mb-1">
+            Project Summary *
+          </label>
+          <textarea
+            id="inq-message"
+            name="message"
+            rows="3"
+            required
+            placeholder="Briefly share your goals or workflow needs..."
+            class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-neutral-50 focus:border-primary-teal focus:outline-none focus:ring-2 focus:ring-primary-teal/20 resize-y"
+          ></textarea>
+        </div>
+
+        <p id="inquiry-feedback" hidden class="rounded-md px-gutter-md py-2 font-body text-body-sm" role="status"></p>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button
+            type="button"
+            data-cancel-inquiry
+            class="px-gutter-lg py-2.5 rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container cursor-pointer transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-gutter-lg py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-primary-30 cursor-pointer transition-colors"
+          >
+            Send Request
+          </button>
+        </div>
+
+        <p class="font-body text-body-sm text-light-outline text-center">
+          Preview mode: form validates locally. Email / Supabase submission will be connected in Phase 2.
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('inquiry-modal');
+  const modalTitle = document.getElementById('inquiry-modal-title');
+  const openBtns = document.querySelectorAll<HTMLButtonElement>('[data-open-inquiry]');
+  const closeBtn = document.getElementById('close-inquiry-modal');
+  const cancelBtn = document.querySelector('[data-cancel-inquiry]');
+  const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('inquiry-feedback');
+  const nameInput = document.getElementById('inq-name') as HTMLInputElement | null;
+  let lastTrigger: HTMLElement | null = null;
+
+  function openModal(titleText: string, trigger: HTMLElement) {
+    if (!modal) return;
+    lastTrigger = trigger;
+    if (modalTitle) modalTitle.textContent = titleText;
+    if (feedback) {
+      feedback.setAttribute('hidden', '');
+      feedback.textContent = '';
+    }
+    modal.removeAttribute('hidden');
+    nameInput?.focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.setAttribute('hidden', '');
+    lastTrigger?.focus();
+  }
+
+  openBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openModal(btn.dataset.openInquiry ?? 'Start a Project', btn);
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  cancelBtn?.addEventListener('click', closeModal);
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.hasAttribute('hidden')) {
+      closeModal();
+    }
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!feedback) return;
+
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!name || !emailOk || !message) {
+      feedback.textContent = 'Please enter your name, a valid email address, and a brief project summary.';
+      feedback.className = 'rounded-md px-gutter-md py-2 font-body text-body-sm bg-light-secondary-container text-light-on-secondary-container border border-secondary-80';
+      feedback.removeAttribute('hidden');
+      return;
+    }
+
+    feedback.textContent = `Thanks, ${name}. Your inquiry passed validation (local preview mode — no external email sent yet).`;
+    feedback.className = 'rounded-md px-gutter-md py-2 font-body text-body-sm bg-light-primary-container text-light-on-primary-container border border-light-outline-variant';
+    feedback.removeAttribute('hidden');
+    form.reset();
+  });
+</script>

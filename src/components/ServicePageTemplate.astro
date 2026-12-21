@@ -1,0 +1,229 @@
+---
+import PageHero from './PageHero.astro';
+import EnquiryForm from './EnquiryForm.astro';
+import Icon from './Icon.astro';
+import { SERVICE_PAGES, type ServicePageData } from '../data/services';
+import type { BreadcrumbItem } from '../lib/seo';
+
+interface Props {
+  service: ServicePageData;
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const { service, breadcrumbs } = Astro.props;
+const relatedServices = service.relatedSlugs
+  .map((slug) => SERVICE_PAGES.find((s) => s.slug === slug))
+  .filter((item): item is ServicePageData => Boolean(item));
+---
+
+<PageHero
+  eyebrow={service.eyebrow}
+  title={service.h1}
+  description={service.intro}
+  breadcrumbs={breadcrumbs}
+  primaryCtaLabel="Request a Quote"
+  primaryCtaHref="#service-enquiry"
+  secondaryCtaLabel="Discuss Your Project"
+  secondaryCtaHref="/contact/"
+/>
+
+<!-- Challenges & Approach -->
+<section class="py-section-md lg:py-section-lg bg-light-surface">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+    <div class="lg:col-span-6 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md">
+      <span class="font-label text-label-md text-light-primary uppercase tracking-wider">
+        Common Business Challenges
+      </span>
+      <h2 class="font-headline text-headline-md-mobile lg:text-headline-md text-light-on-surface">
+        Problems We Help Solve
+      </h2>
+      <ul class="flex flex-col gap-gutter-sm">
+        {service.problems.map((problem) => (
+          <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+            <Icon name="check_circle" class="w-5 h-5 text-primary-teal shrink-0 mt-0.5" />
+            <span>{problem}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="lg:col-span-6 rounded-xl bg-dark-surface text-dark-on-surface border border-dark-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-md dark-panel-shadow">
+      <div class="flex flex-col gap-gutter-md">
+        <span class="font-label text-label-md text-dark-primary uppercase tracking-wider">
+          BSB Agency Approach
+        </span>
+        <h2 class="font-headline text-headline-md-mobile lg:text-headline-md text-dark-on-surface">
+          How We Deliver {service.shortLabel}
+        </h2>
+        <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+          {service.approach}
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-gutter-xs pt-gutter-sm border-t border-dark-outline-variant">
+        {service.tools.map((tool) => (
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface-variant">
+            {tool}
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Deliverables -->
+<section class="py-section-md bg-light-surface-container-low border-y border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-xl">
+    <div class="max-w-2xl">
+      <span class="font-label text-label-md text-light-primary uppercase tracking-wider">
+        Deliverables
+      </span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mt-gutter-sm">
+        What&apos;s Included
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      {service.deliverables.map((item) => (
+        <div class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-lg text-light-on-surface">{item.title}</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">{item.detail}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="py-section-md bg-light-surface">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-xl">
+    <div class="max-w-2xl">
+      <span class="font-label text-label-md text-light-primary uppercase tracking-wider">
+        Implementation Process
+      </span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mt-gutter-sm">
+        Structured, Transparent Delivery
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+      {service.process.map((item) => (
+        <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="inline-flex self-start items-center justify-center px-gutter-sm py-gutter-xs rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums">
+            Step {item.step}
+          </span>
+          <h3 class="font-headline text-title-lg text-light-on-surface">{item.title}</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant">{item.detail}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Outcomes & Industries -->
+<section class="py-section-md bg-light-surface-container border-y border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+    <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+      <span class="font-label text-label-md text-light-primary uppercase tracking-wider">
+        Expected Focus (No Guaranteed Rankings)
+      </span>
+      <h2 class="font-headline text-headline-md-mobile lg:text-headline-md text-light-on-surface">
+        Practical Outcomes We Optimize For
+      </h2>
+      <ul class="flex flex-col gap-gutter-sm">
+        {service.outcomes.map((outcome) => (
+          <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface">
+            <Icon name="check_circle" class="w-5 h-5 text-primary-teal shrink-0 mt-0.5" />
+            <span>{outcome}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+      <span class="font-label text-label-md text-light-primary uppercase tracking-wider">
+        Suitable Industries
+      </span>
+      <div class="flex flex-wrap gap-gutter-sm">
+        {service.industries.map((industry) => (
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface">
+            {industry}
+          </span>
+        ))}
+      </div>
+      <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md mt-gutter-xs">
+        <p class="font-label text-label-sm text-light-outline uppercase">Case Studies Note</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant mt-1">
+          Published client case studies will be linked here only once verified project results are
+          approved for disclosure. View our <a href="/case-studies/" class="text-light-primary underline">case studies hub</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQs -->
+<section class="py-section-md bg-light-surface">
+  <div class="max-w-4xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg">
+    <div>
+      <span class="font-label text-label-md text-light-primary uppercase tracking-wider">
+        FAQs
+      </span>
+      <h2 class="font-headline text-headline-md-mobile lg:text-headline-md text-light-on-surface mt-gutter-xs">
+        Frequently Asked Questions
+      </h2>
+    </div>
+    <div class="flex flex-col gap-gutter-md">
+      {service.faqs.map((faq) => (
+        <details class="group rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg">
+          <summary class="flex items-center justify-between gap-gutter-md cursor-pointer font-headline text-title-md text-light-on-surface list-none">
+            <span>{faq.question}</span>
+            <Icon name="expand_more" class="w-5 h-5 text-primary-teal shrink-0 group-open:rotate-180 transition-transform" />
+          </summary>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            {faq.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Related Services -->
+{relatedServices.length > 0 && (
+  <section class="py-section-sm bg-light-surface-container-low border-t border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-sm text-light-on-surface">Related Services</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        {relatedServices.map((rel) => (
+          <a
+            href={`/services/${rel.slug}/`}
+            class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm hover:border-primary-teal transition-colors"
+          >
+            <div>
+              <span class="font-label text-label-sm text-light-primary">{rel.category}</span>
+              <h3 class="font-headline text-title-lg text-light-on-surface mt-1">{rel.shortLabel}</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-1 line-clamp-2">
+                {rel.seoDescription}
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+              <span>Explore</span>
+              <Icon name="arrow_forward" class="w-4 h-4" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<!-- Enquiry Section -->
+<section id="service-enquiry" class="py-section-md lg:py-section-lg bg-light-surface border-t border-light-outline-variant">
+  <div class="max-w-4xl mx-auto px-gutter-lg lg:px-gutter-xl">
+    <EnquiryForm
+      formId={`enquiry-${service.slug}`}
+      heading={`Request a Quote for ${service.shortLabel}`}
+      subheading="Tell us about your goals and current setup. We'll respond with a focused, honest recommendation."
+      defaultService={service.defaultFormService}
+    />
+  </div>
+</section>

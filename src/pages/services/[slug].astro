@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ServicePageTemplate from '../../components/ServicePageTemplate.astro';
+import { SERVICE_PAGES, type ServicePageData } from '../../data/services';
+import {
+  buildBreadcrumbSchema,
+  buildCanonicalUrl,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  getSiteOrigin,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  return SERVICE_PAGES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServicePageData;
+}
+
+const { service } = Astro.props;
+const pathname = `/services/${service.slug}/`;
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: service.category, url: service.category === 'Performance Marketing' ? '/#performance-marketing' : '/#custom-software' },
+  { name: service.shortLabel, url: pathname },
+];
+
+const origin = getSiteOrigin();
+const jsonLd: Record<string, unknown>[] = [
+  buildWebPageSchema({
+    name: service.seoTitle,
+    description: service.seoDescription,
+    pathname,
+  }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.shortLabel,
+    serviceType: service.category,
+    description: service.seoDescription,
+    provider: origin ? { '@id': `${origin}/#organization` } : buildOrganizationSchema(),
+    areaServed: ['India', 'Worldwide'],
+    ...(buildCanonicalUrl(pathname) ? { url: buildCanonicalUrl(pathname) } : {}),
+  },
+];
+
+if (origin) {
+  jsonLd.push(
+    buildBreadcrumbSchema(
+      breadcrumbs.map((b) => ({ name: b.name, url: new URL(b.url, origin).toString() }))
+    )
+  );
+}
+---
+
+<BaseLayout
+  title={service.seoTitle}
+  description={service.seoDescription}
+  pathname={pathname}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="main-content" class="flex-1">
+    <ServicePageTemplate service={service} breadcrumbs={breadcrumbs} />
+  </main>
+  <Footer />
+</BaseLayout>

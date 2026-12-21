@@ -1,0 +1,224 @@
+---
+import Icon from './Icon.astro';
+import { PERFORMANCE_CAPABILITIES } from '../data/site';
+---
+
+<section
+  id="performance-marketing"
+  class="bg-dark-surface text-dark-on-surface py-section-md lg:py-section-lg border-y border-dark-outline-variant"
+>
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end reveal">
+      <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <span class="inline-flex self-start items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-md text-dark-primary">
+          Performance Marketing Engine
+        </span>
+        <h2 class="font-headline text-headline-lg-mobile lg:text-display-lg text-dark-on-surface text-balance">
+          Turn Advertising Investment Into Business Growth.
+        </h2>
+      </div>
+      <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+        <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+          From campaign strategy to conversion optimization, we build performance-driven
+          advertising systems focused on meaningful business outcomes.
+        </p>
+        <div>
+          <a
+            href="/#contact"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-dark-primary text-dark-on-primary hover:bg-primary-80 transition-colors duration-state-change"
+          >
+            <span class="font-label text-label-lg">Discuss Your Growth Strategy</span>
+            <Icon name="arrow_forward" class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 Performance Capabilities -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md reveal">
+      {PERFORMANCE_CAPABILITIES.map((cap) => (
+        <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:border-dark-primary/50 transition-colors duration-state-change">
+          <Icon
+            name={cap.icon}
+            class={`w-5 h-5 shrink-0 ${cap.tone === 'primary' ? 'text-dark-primary' : 'text-dark-secondary'}`}
+          />
+          <span class="font-label text-label-lg text-dark-on-surface">{cap.label}</span>
+        </div>
+      ))}
+    </div>
+
+    <!-- Large Analytics Dashboard Mockup (Zero Fabricated Results/ROAS) -->
+    <div class="reveal rounded-xl bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg lg:p-gutter-xl dark-panel-shadow">
+      <div class="h-1 w-full rounded-full iridescent-line mb-gutter-lg"></div>
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md mb-gutter-lg">
+        <div>
+          <p class="font-headline text-title-lg text-dark-on-surface">
+            Growth &amp; Attribution Command Center
+          </p>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">
+            Unified campaign architecture across search, social, and conversion landing pages
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Dashboard views">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-pm-tab="overview"
+            class="px-gutter-md py-gutter-xs rounded-md bg-dark-primary text-dark-on-primary font-label text-label-md cursor-pointer transition-colors duration-state-change"
+          >
+            Campaign Overview
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-pm-tab="funnel"
+            class="px-gutter-md py-gutter-xs rounded-md bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md cursor-pointer transition-colors duration-state-change"
+          >
+            Conversion Funnel
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-pm-tab="attribution"
+            class="px-gutter-md py-gutter-xs rounded-md bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md cursor-pointer transition-colors duration-state-change"
+          >
+            Channel Attribution
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <div class="lg:col-span-8 rounded-lg bg-dark-surface border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span id="pm-chart-title" class="font-label text-label-lg text-dark-on-surface">
+              Multi-Channel Acquisition Trajectory
+            </span>
+            <span class="font-label text-label-sm text-dark-primary">
+              Server-Side Tracking Enabled
+            </span>
+          </div>
+          <svg viewBox="0 0 600 180" class="w-full h-44" aria-hidden="true">
+            <defs>
+              <linearGradient id="pmArea" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#078A99" stop-opacity="0.35"></stop>
+                <stop offset="100%" stop-color="#078A99" stop-opacity="0.0"></stop>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="40" x2="600" y2="40" stroke="#3E494B" stroke-dasharray="4 4"></line>
+            <line x1="0" y1="90" x2="600" y2="90" stroke="#3E494B" stroke-dasharray="4 4"></line>
+            <line x1="0" y1="140" x2="600" y2="140" stroke="#3E494B" stroke-dasharray="4 4"></line>
+            <path
+              id="pm-area-path"
+              d="M 10 148 C 100 142, 160 112, 240 105 C 320 98, 410 62, 590 26 L 590 170 L 10 170 Z"
+              fill="url(#pmArea)"
+            ></path>
+            <path
+              id="pm-primary-line"
+              d="M 10 148 C 100 142, 160 112, 240 105 C 320 98, 410 62, 590 26"
+              fill="none"
+              stroke="#71D5E5"
+              stroke-width="3"
+              stroke-linecap="round"
+            ></path>
+            <path
+              id="pm-secondary-line"
+              d="M 10 156 C 120 150, 210 132, 310 120 C 410 108, 490 84, 590 64"
+              fill="none"
+              stroke="#D2BBFF"
+              stroke-width="2"
+              stroke-dasharray="6 4"
+            ></path>
+          </svg>
+          <div class="flex flex-wrap items-center gap-gutter-lg text-body-sm text-dark-on-surface-variant">
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-dark-primary" aria-hidden="true"></span>
+              Search &amp; Intent Campaigns
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-dark-secondary" aria-hidden="true"></span>
+              Paid Social &amp; Remarketing
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="rounded-lg bg-dark-surface border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-primary uppercase">
+              Google Ads System
+            </span>
+            <p class="font-title text-title-md text-dark-on-surface">
+              High-Intent Search &amp; Performance Max
+            </p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">
+              Structured keyword segmentation and negative-match governance.
+            </p>
+          </div>
+          <div class="rounded-lg bg-dark-surface border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-dark-secondary uppercase">
+              Meta Ads System
+            </span>
+            <p class="font-title text-title-md text-dark-on-surface">
+              Creative Testing &amp; Retargeting Loops
+            </p>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">
+              Full-funnel audience cohorts paired with dedicated landing pages.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const pmTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-pm-tab]'));
+  const pmTitle = document.getElementById('pm-chart-title');
+  const pmPrimaryLine = document.getElementById('pm-primary-line');
+  const pmAreaPath = document.getElementById('pm-area-path');
+  const pmSecondaryLine = document.getElementById('pm-secondary-line');
+
+  const tabData: Record<string, { title: string; primary: string; secondary: string }> = {
+    overview: {
+      title: 'Multi-Channel Acquisition Trajectory',
+      primary: 'M 10 148 C 100 142, 160 112, 240 105 C 320 98, 410 62, 590 26',
+      secondary: 'M 10 156 C 120 150, 210 132, 310 120 C 410 108, 490 84, 590 64',
+    },
+    funnel: {
+      title: 'Landing Page & Lead Conversion Funnel',
+      primary: 'M 10 138 C 110 124, 180 108, 280 90 C 370 72, 460 56, 590 38',
+      secondary: 'M 10 152 C 120 146, 220 126, 330 112 C 420 98, 500 86, 590 74',
+    },
+    attribution: {
+      title: 'Cross-Channel Attribution Architecture',
+      primary: 'M 10 150 C 90 130, 175 128, 260 98 C 350 68, 455 58, 590 22',
+      secondary: 'M 10 158 C 100 144, 195 118, 290 106 C 395 94, 495 72, 590 50',
+    },
+  };
+
+  const activeCls =
+    'px-gutter-md py-gutter-xs rounded-md bg-dark-primary text-dark-on-primary font-label text-label-md cursor-pointer transition-colors duration-state-change';
+  const inactiveCls =
+    'px-gutter-md py-gutter-xs rounded-md bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-md cursor-pointer transition-colors duration-state-change';
+
+  pmTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.pmTab ?? 'overview';
+      const entry = tabData[key];
+      if (!entry) return;
+
+      pmTabs.forEach((t) => {
+        const isSelected = t === tab;
+        t.className = isSelected ? activeCls : inactiveCls;
+        t.setAttribute('aria-selected', String(isSelected));
+      });
+
+      if (pmTitle) pmTitle.textContent = entry.title;
+      pmPrimaryLine?.setAttribute('d', entry.primary);
+      pmAreaPath?.setAttribute('d', `${entry.primary} L 590 170 L 10 170 Z`);
+      pmSecondaryLine?.setAttribute('d', entry.secondary);
+    });
+  });
+</script>

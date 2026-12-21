@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { INDUSTRY_PAGES } from '../../data/industries';
+import { buildWebPageSchema } from '../../lib/seo';
+
+const pathname = '/industries/';
+const title = 'Industries We Serve — Marketing & Software Solutions | BSB Agency';
+const description =
+  'Domain-focused SEO, performance marketing, websites, and custom software for education, healthcare, real estate, fitness, and local businesses.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  jsonLd={[buildWebPageSchema({ name: title, description, pathname })]}
+>
+  <Header />
+  <main id="main-content" class="flex-1">
+    <PageHero
+      eyebrow="Industries We Serve"
+      title="Domain-Focused Growth & Software Across Key Verticals"
+      description={description}
+      breadcrumbs={[
+        { name: 'Home', url: '/' },
+        { name: 'Industries', url: '/industries/' },
+      ]}
+    />
+
+    <section class="py-section-md lg:py-section-lg bg-light-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+        {INDUSTRY_PAGES.map((ind) => (
+          <a
+            href={`/industries/${ind.slug}/`}
+            class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-primary-teal transition-colors"
+          >
+            <div class="flex flex-col gap-gutter-sm">
+              <Icon name={ind.icon} class="w-7 h-7 text-primary-teal" />
+              <h2 class="font-headline text-title-lg text-light-on-surface">{ind.title}</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">{ind.seoDescription}</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+              <span>Explore {ind.shortLabel}</span>
+              <Icon name="arrow_forward" class="w-4 h-4" />
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

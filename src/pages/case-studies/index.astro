@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PageHero from '../../components/PageHero.astro';
+import { CASE_STUDIES } from '../../data/site';
+import { buildWebPageSchema } from '../../lib/seo';
+
+const pathname = '/case-studies/';
+const title = 'Case Studies — Real Challenges & Solutions | BSB Agency';
+const description =
+  'Explore how BSB Agency structures performance marketing, custom software, and enterprise web platforms without fabricated metrics.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  jsonLd={[buildWebPageSchema({ name: title, description, pathname })]}
+>
+  <Header />
+  <main id="main-content" class="flex-1">
+    <PageHero
+      eyebrow="Insights • Case Studies"
+      title="Real Challenges. Thoughtful Solutions."
+      description="Currently displaying representative demo placeholders while documented client outcomes undergo review and publication approval."
+      breadcrumbs={[
+        { name: 'Home', url: '/' },
+        { name: 'Case Studies', url: '/case-studies/' },
+      ]}
+      primaryCtaLabel="Request a Quote"
+      primaryCtaHref="/contact/"
+      secondaryCtaLabel="Read SEO Guides"
+      secondaryCtaHref="/blog/"
+    />
+
+    <section class="py-section-md lg:py-section-lg bg-light-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+        {CASE_STUDIES.map((study) => (
+          <article class="rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+            <img
+              src={study.image}
+              alt={study.imageAlt}
+              width="1376"
+              height="768"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-52 object-cover"
+            />
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <span
+                  class={`px-gutter-md py-gutter-xs rounded-full font-label text-label-sm ${
+                    study.tone === 'secondary'
+                      ? 'bg-light-secondary-container text-light-on-secondary-container'
+                      : 'bg-light-primary-container text-light-on-primary-container'
+                  }`}
+                >
+                  {study.category}
+                </span>
+                <span class="font-label text-label-sm text-light-outline">{study.statusLabel}</span>
+              </div>
+              <h2 class="font-headline text-title-lg text-light-on-surface">{study.title}</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">{study.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,89 @@
+---
+import PageHero from './PageHero.astro';
+import EnquiryForm from './EnquiryForm.astro';
+import Icon from './Icon.astro';
+import { SERVICE_PAGES, type ServicePageData } from '../data/services';
+import type { IndustryPageData } from '../data/industries';
+import type { BreadcrumbItem } from '../lib/seo';
+
+interface Props {
+  industry: IndustryPageData;
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const { industry, breadcrumbs } = Astro.props;
+const recommended = industry.recommendedServiceSlugs
+  .map((slug) => SERVICE_PAGES.find((s) => s.slug === slug))
+  .filter((item): item is ServicePageData => Boolean(item));
+---
+
+<PageHero
+  eyebrow={`Industries • ${industry.title}`}
+  title={`Marketing & Software Built for ${industry.title}`}
+  description={industry.intro}
+  breadcrumbs={breadcrumbs}
+  primaryCtaLabel="Get a Free Consultation"
+  primaryCtaHref="#industry-enquiry"
+  secondaryCtaLabel="All Industries"
+  secondaryCtaHref="/industries/"
+/>
+
+<section class="py-section-md lg:py-section-lg bg-light-surface">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+    <div class="lg:col-span-5 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-sm text-light-on-surface">Key Industry Challenges</h2>
+      <ul class="flex flex-col gap-gutter-sm">
+        {industry.challenges.map((c) => (
+          <li class="flex items-start gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+            <Icon name="check_circle" class="w-5 h-5 text-primary-teal shrink-0 mt-0.5" />
+            <span>{c}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="lg:col-span-7 grid grid-cols-1 gap-gutter-md">
+      {industry.solutions.map((sol) => (
+        <div class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-lg text-light-on-surface">{sol.title}</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">{sol.detail}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="py-section-md bg-light-surface-container-low border-y border-light-outline-variant">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-sm text-light-on-surface">
+      Recommended Services for {industry.title}
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+      {recommended.map((svc) => (
+        <a
+          href={`/services/${svc.slug}/`}
+          class="rounded-xl bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-primary-teal transition-colors"
+        >
+          <div>
+            <span class="font-label text-label-sm text-light-primary">{svc.category}</span>
+            <h3 class="font-headline text-title-md text-light-on-surface mt-1">{svc.shortLabel}</h3>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+            <span>View Service</span>
+            <Icon name="arrow_forward" class="w-4 h-4" />
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="industry-enquiry" class="py-section-md lg:py-section-lg bg-light-surface">
+  <div class="max-w-4xl mx-auto px-gutter-lg lg:px-gutter-xl">
+    <EnquiryForm
+      formId={`enquiry-industry-${industry.slug}`}
+      heading={`Discuss Your ${industry.title} Growth Plan`}
+      subheading="Share your location, service focus, and operational goals."
+    />
+  </div>
+</section>

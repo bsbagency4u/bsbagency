@@ -1,0 +1,366 @@
+---
+import Icon from './Icon.astro';
+import { DEVELOPMENT_SERVICES, PERFORMANCE_SERVICES } from '../data/services';
+import { INDUSTRY_PAGES } from '../data/industries';
+---
+
+<header class="sticky top-0 z-50 bg-light-surface/95 border-b border-light-outline-variant backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+    <!-- Brand Logo (Official BSB Agency Asset) -->
+    <a
+      href="/#home"
+      class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal rounded-md"
+      aria-label="BSB Agency Home"
+    >
+      <span class="inline-flex items-center justify-center bg-ice-blue rounded-md px-gutter-sm py-gutter-xs border border-light-outline-variant">
+        <img
+          src="/images/bsb-logo.jpg"
+          alt="BSB Agency Logo"
+          width="40"
+          height="40"
+          class="h-10 w-auto object-contain"
+        />
+      </span>
+    </a>
+
+    <!-- Desktop Navigation — LOCKED LABELS & ORDER -->
+    <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary Navigation">
+      <a
+        href="/#home"
+        class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change"
+      >
+        Home
+      </a>
+
+      <div class="relative">
+        <button
+          type="button"
+          data-mega-trigger="services-menu"
+          aria-expanded="false"
+          aria-controls="mega-menu-panel"
+          class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change cursor-pointer"
+        >
+          <span>Performance Marketing</span>
+          <Icon name="expand_more" class="w-4 h-4 transition-transform duration-150" />
+        </button>
+      </div>
+
+      <div class="relative">
+        <button
+          type="button"
+          data-mega-trigger="dev-menu"
+          aria-expanded="false"
+          aria-controls="mega-menu-panel"
+          class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change cursor-pointer"
+        >
+          <span>Development</span>
+          <Icon name="expand_more" class="w-4 h-4 transition-transform duration-150" />
+        </button>
+      </div>
+
+      <div class="relative">
+        <button
+          type="button"
+          data-mega-trigger="products-menu"
+          aria-expanded="false"
+          aria-controls="mega-menu-panel"
+          class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change cursor-pointer"
+        >
+          <span>Products</span>
+          <Icon name="expand_more" class="w-4 h-4 transition-transform duration-150" />
+        </button>
+      </div>
+
+      <a
+        href="/#industries"
+        class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+      >
+        Industries
+      </a>
+      <a
+        href="/#case-studies"
+        class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+      >
+        Insights
+      </a>
+      <a
+        href="/#why-bsb"
+        class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+      >
+        About
+      </a>
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="flex items-center gap-gutter-md shrink-0">
+      <a
+        href="/#contact"
+        class="hidden sm:inline-flex font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change"
+      >
+        Contact Us
+      </a>
+      <a
+        href="/contact/"
+        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary hover:bg-primary-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal transition-colors duration-state-change"
+      >
+        <span class="font-label text-label-lg">Get a Proposal</span>
+      </a>
+
+      <!-- Mobile Menu Button -->
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer"
+      >
+        <span data-icon-open>
+          <Icon name="menu" class="w-5 h-5" />
+        </span>
+        <span data-icon-close hidden>
+          <Icon name="close" class="w-5 h-5" />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mega Menu Panel (Services, Development & Products) -->
+  <div
+    id="mega-menu-panel"
+    hidden
+    class="border-t border-light-outline-variant bg-light-surface ambient-panel-shadow absolute left-0 right-0 top-full z-40"
+  >
+    <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl py-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+      <div>
+        <p class="font-label text-label-md text-light-primary uppercase tracking-wider mb-gutter-md">
+          Performance Marketing
+        </p>
+        <ul class="flex flex-col gap-gutter-xs">
+          {PERFORMANCE_SERVICES.map((svc) => (
+            <li>
+              <a
+                href={`/services/${svc.slug}/`}
+                class="font-body text-body-sm text-light-on-surface hover:text-light-primary transition-colors block py-0.5"
+              >
+                {svc.shortLabel}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-label text-label-md text-light-primary uppercase tracking-wider mb-gutter-md">
+          Development
+        </p>
+        <ul class="flex flex-col gap-gutter-xs mb-gutter-md">
+          {DEVELOPMENT_SERVICES.map((svc) => (
+            <li>
+              <a
+                href={`/services/${svc.slug}/`}
+                class="font-body text-body-sm text-light-on-surface hover:text-light-primary transition-colors block py-0.5"
+              >
+                {svc.shortLabel}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="font-label text-label-md text-light-primary uppercase tracking-wider mb-gutter-xs">
+          Explore
+        </p>
+        <div class="flex flex-wrap gap-x-gutter-md gap-y-1 font-body text-body-sm">
+          <a href="/industries/" class="text-light-on-surface-variant hover:text-light-primary">Industries</a>
+          <a href="/blog/" class="text-light-on-surface-variant hover:text-light-primary">Blog</a>
+          <a href="/case-studies/" class="text-light-on-surface-variant hover:text-light-primary">Case Studies</a>
+          <a href="/portfolio/" class="text-light-on-surface-variant hover:text-light-primary">Portfolio</a>
+          <a href="/about/" class="text-light-on-surface-variant hover:text-light-primary">About</a>
+        </div>
+      </div>
+
+      <div class="rounded-lg bg-light-surface-container-low p-gutter-lg border border-light-outline-variant flex flex-col justify-between gap-gutter-md">
+        <div>
+          <p class="font-label text-label-md text-light-secondary uppercase tracking-wider mb-gutter-sm">
+            Digital Products
+          </p>
+          <p class="font-body text-body-sm text-light-on-surface-variant mb-gutter-md">
+            Modular SaaS platforms built for pharmacy, hospital, payroll, and finance operations.
+          </p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <a
+            href="/#products"
+            class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-primary-30 transition-colors"
+          >
+            <span>Explore Product Ecosystem</span>
+            <Icon name="arrow_forward" class="w-4 h-4" />
+          </a>
+          <span class="font-body text-body-sm text-light-outline">
+            Individual product pages publish after verified specs are approved.
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    hidden
+    class="lg:hidden border-t border-light-outline-variant bg-light-surface px-gutter-lg py-gutter-lg max-h-[80vh] overflow-y-auto"
+  >
+    <nav class="flex flex-col gap-gutter-sm" aria-label="Mobile Navigation">
+      <a href="/#home" class="font-label text-label-lg text-light-on-surface hover:text-light-primary">
+        Home
+      </a>
+      <details class="border-t border-light-outline-variant pt-gutter-sm">
+        <summary class="font-label text-label-lg text-light-on-surface-variant cursor-pointer flex items-center justify-between list-none">
+          <span>Performance Marketing</span>
+          <Icon name="expand_more" class="w-4 h-4" />
+        </summary>
+        <div class="flex flex-col gap-1.5 pl-gutter-md pt-gutter-xs">
+          {PERFORMANCE_SERVICES.map((svc) => (
+            <a href={`/services/${svc.slug}/`} class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+              {svc.shortLabel}
+            </a>
+          ))}
+        </div>
+      </details>
+      <details class="border-t border-light-outline-variant pt-gutter-sm">
+        <summary class="font-label text-label-lg text-light-on-surface-variant cursor-pointer flex items-center justify-between list-none">
+          <span>Development</span>
+          <Icon name="expand_more" class="w-4 h-4" />
+        </summary>
+        <div class="flex flex-col gap-1.5 pl-gutter-md pt-gutter-xs">
+          {DEVELOPMENT_SERVICES.map((svc) => (
+            <a href={`/services/${svc.slug}/`} class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+              {svc.shortLabel}
+            </a>
+          ))}
+        </div>
+      </details>
+      <a
+        href="/#products"
+        class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary border-t border-light-outline-variant pt-gutter-sm"
+      >
+        Products
+      </a>
+      <details class="border-t border-light-outline-variant pt-gutter-sm">
+        <summary class="font-label text-label-lg text-light-on-surface-variant cursor-pointer flex items-center justify-between list-none">
+          <span>Industries</span>
+          <Icon name="expand_more" class="w-4 h-4" />
+        </summary>
+        <div class="flex flex-col gap-1.5 pl-gutter-md pt-gutter-xs">
+          <a href="/industries/" class="font-body text-body-sm text-light-primary">All Industries</a>
+          {INDUSTRY_PAGES.map((ind) => (
+            <a href={`/industries/${ind.slug}/`} class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">
+              {ind.shortLabel}
+            </a>
+          ))}
+        </div>
+      </details>
+      <a
+        href="/#case-studies"
+        class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary border-t border-light-outline-variant pt-gutter-sm"
+      >
+        Insights
+      </a>
+      <a
+        href="/#why-bsb"
+        class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary border-t border-light-outline-variant pt-gutter-sm"
+      >
+        About
+      </a>
+      <a href="/#contact" class="font-label text-label-lg text-light-primary pt-gutter-sm border-t border-light-outline-variant">
+        Contact Us
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const megaPanel = document.getElementById('mega-menu-panel');
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-mega-trigger]'));
+  const mobileBtn = document.getElementById('mobile-menu-toggle');
+  const mobileDrawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = mobileBtn?.querySelector('[data-icon-open]');
+  const iconClose = mobileBtn?.querySelector('[data-icon-close]');
+  let activeTrigger: HTMLButtonElement | null = null;
+
+  function closeMegaMenu() {
+    if (!megaPanel) return;
+    megaPanel.setAttribute('hidden', '');
+    triggers.forEach((btn) => {
+      btn.setAttribute('aria-expanded', 'false');
+      btn.querySelector('svg')?.classList.remove('rotate-180');
+    });
+    activeTrigger = null;
+  }
+
+  function closeMobileMenu() {
+    if (!mobileDrawer || !mobileBtn) return;
+    mobileDrawer.setAttribute('hidden', '');
+    mobileBtn.setAttribute('aria-expanded', 'false');
+    iconOpen?.removeAttribute('hidden');
+    iconClose?.setAttribute('hidden', '');
+  }
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!megaPanel) return;
+      const isSame = activeTrigger === btn && !megaPanel.hasAttribute('hidden');
+      if (isSame) {
+        closeMegaMenu();
+      } else {
+        closeMobileMenu();
+        triggers.forEach((t) => {
+          t.setAttribute('aria-expanded', 'false');
+          t.querySelector('svg')?.classList.remove('rotate-180');
+        });
+        megaPanel.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.querySelector('svg')?.classList.add('rotate-180');
+        activeTrigger = btn;
+      }
+    });
+  });
+
+  megaPanel?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => closeMegaMenu());
+  });
+
+  if (mobileBtn && mobileDrawer) {
+    mobileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = mobileDrawer.hasAttribute('hidden');
+      if (isHidden) {
+        closeMegaMenu();
+        mobileDrawer.removeAttribute('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'true');
+        iconOpen?.setAttribute('hidden', '');
+        iconClose?.removeAttribute('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => closeMobileMenu());
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as Node;
+    if (megaPanel && !megaPanel.hasAttribute('hidden') && !megaPanel.contains(target)) {
+      closeMegaMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeMegaMenu();
+      closeMobileMenu();
+    }
+  });
+</script>

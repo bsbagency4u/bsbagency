@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import IndustryPageTemplate from '../../components/IndustryPageTemplate.astro';
+import { INDUSTRY_PAGES, type IndustryPageData } from '../../data/industries';
+import { buildBreadcrumbSchema, buildWebPageSchema, getSiteOrigin } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return INDUSTRY_PAGES.map((industry) => ({
+    params: { slug: industry.slug },
+    props: { industry },
+  }));
+}
+
+interface Props {
+  industry: IndustryPageData;
+}
+
+const { industry } = Astro.props;
+const pathname = `/industries/${industry.slug}/`;
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Industries', url: '/industries/' },
+  { name: industry.title, url: pathname },
+];
+
+const origin = getSiteOrigin();
+const jsonLd: Record<string, unknown>[] = [
+  buildWebPageSchema({
+    name: industry.seoTitle,
+    description: industry.seoDescription,
+    pathname,
+  }),
+];
+if (origin) {
+  jsonLd.push(
+    buildBreadcrumbSchema(
+      breadcrumbs.map((b) => ({ name: b.name, url: new URL(b.url, origin).toString() }))
+    )
+  );
+}
+---
+
+<BaseLayout
+  title={industry.seoTitle}
+  description={industry.seoDescription}
+  pathname={pathname}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="main-content" class="flex-1">
+    <IndustryPageTemplate industry={industry} breadcrumbs={breadcrumbs} />
+  </main>
+  <Footer />
+</BaseLayout>

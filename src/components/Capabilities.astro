@@ -1,0 +1,242 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section id="capabilities" class="py-section-md lg:py-section-lg bg-light-surface">
+  <div class="max-w-7xl mx-auto px-gutter-lg lg:px-gutter-xl">
+    <div class="max-w-2xl mb-gutter-xl reveal">
+      <span class="font-label text-label-md text-light-primary uppercase tracking-wider">
+        Business Capabilities
+      </span>
+      <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mt-gutter-sm text-balance">
+        Three Integrated Pillars Built for Modern Scale
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+      <!-- CARD 1: PERFORMANCE MARKETING -->
+      <article class="reveal lg:col-span-7 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">
+              Performance Marketing
+            </span>
+            <Icon name="trending_up" class="w-7 h-7 text-primary-teal" />
+          </div>
+          <h3 class="font-headline text-headline-md-mobile lg:text-headline-md text-light-on-surface">
+            Growth That Goes Beyond Clicks.
+          </h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Drive measurable business growth with strategic advertising, customer acquisition and
+            conversion-focused campaigns.
+          </p>
+
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            {[
+              'Google Ads',
+              'Meta Ads',
+              'Paid Advertising',
+              'Lead Generation',
+              'Conversion Rate Optimization',
+              'Campaign Analytics',
+            ].map((item) => (
+              <li class="flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                <Icon name="check_circle" class="w-4 h-4 text-primary-teal shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Embedded Campaign Analytics Mockup -->
+        <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface">
+              Campaign Analytics Workspace
+            </span>
+            <div class="flex items-center gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container font-label text-label-sm text-light-on-primary-container">
+                Search
+              </span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary-container font-label text-label-sm text-light-on-secondary-container">
+                Social
+              </span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-end">
+            <div class="sm:col-span-2">
+              <svg viewBox="0 0 280 84" class="w-full h-20" aria-hidden="true">
+                <rect x="8" y="48" width="22" height="32" rx="4" fill="#E6F2F4"></rect>
+                <rect x="40" y="34" width="22" height="46" rx="4" fill="#319EAD"></rect>
+                <rect x="72" y="40" width="22" height="40" rx="4" fill="#E6F2F4"></rect>
+                <rect x="104" y="22" width="22" height="58" rx="4" fill="#078A99"></rect>
+                <rect x="136" y="28" width="22" height="52" rx="4" fill="#D2BBFF"></rect>
+                <rect x="168" y="14" width="22" height="66" rx="4" fill="#006874"></rect>
+                <rect x="200" y="18" width="22" height="62" rx="4" fill="#7C3AED"></rect>
+                <rect x="232" y="8" width="22" height="72" rx="4" fill="#078A99"></rect>
+              </svg>
+            </div>
+            <div class="rounded-md bg-light-surface-container-low p-gutter-sm border border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-outline">Ad Creative</span>
+              <span class="font-body text-body-sm text-light-on-surface">Landing Page Variant</span>
+              <span class="font-label text-label-sm text-light-primary">Tracking Active</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="pt-gutter-sm border-t border-light-outline-variant">
+          <a
+            href="/#performance-marketing"
+            class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-primary-30 transition-colors duration-state-change"
+          >
+            <span>Explore Performance Marketing</span>
+            <Icon name="arrow_forward" class="w-4 h-4" />
+          </a>
+        </footer>
+      </article>
+
+      <!-- CARD 2: TECHNOLOGY & DEVELOPMENT -->
+      <article class="reveal lg:col-span-5 rounded-xl bg-light-surface border border-light-outline-variant p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+              Technology &amp; Development
+            </span>
+            <Icon name="code_blocks" class="w-7 h-7 text-iridescent-violet" />
+          </div>
+          <h3 class="font-headline text-headline-md-mobile lg:text-headline-md text-light-on-surface">
+            Technology Built Around Your Business.
+          </h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Transform business requirements into powerful websites, custom software and scalable
+            digital applications.
+          </p>
+
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+            {[
+              'Website Development',
+              'Custom Software',
+              'ERP & CRM Solutions',
+              'Android & iOS Applications',
+              'Business Automation',
+              'API Integrations',
+            ].map((item) => (
+              <li class="flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                <Icon name="check_circle" class="w-4 h-4 text-primary-teal shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Code & Software Interface Mockup -->
+        <div class="rounded-lg bg-dark-surface text-dark-on-surface p-gutter-md border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-dark-outline" aria-hidden="true"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-dark-outline" aria-hidden="true"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-primary-teal" aria-hidden="true"></span>
+            </div>
+            <span class="font-label text-label-sm text-dark-on-surface-variant">
+              workflow-engine.ts
+            </span>
+          </div>
+          <div class="rounded-md bg-dark-surface-container p-gutter-sm font-mono text-body-sm text-dark-on-surface-variant overflow-x-auto">
+            <p>
+              <span class="text-dark-primary">const</span> pipeline ={' '}
+              <span class="text-dark-secondary">createAutomation</span>({'{'}
+            </p>
+            <p class="pl-gutter-md">
+              crmSync: <span class="text-dark-primary">true</span>, erpWebhook:{' '}
+              <span class="text-dark-secondary">&quot;active&quot;</span>
+            </p>
+            <p>{'}'});</p>
+          </div>
+        </div>
+
+        <footer class="pt-gutter-sm border-t border-light-outline-variant">
+          <a
+            href="/#custom-software"
+            class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-primary-30 transition-colors duration-state-change"
+          >
+            <span>Explore Development</span>
+            <Icon name="arrow_forward" class="w-4 h-4" />
+          </a>
+        </footer>
+      </article>
+
+      <!-- CARD 3: DIGITAL PRODUCTS -->
+      <article class="reveal lg:col-span-12 rounded-xl bg-light-surface-container border border-light-outline-variant p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <div>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant font-label text-label-sm">
+              Digital Products
+            </span>
+          </div>
+          <h3 class="font-headline text-headline-md-mobile lg:text-headline-md text-light-on-surface">
+            Powering Businesses With Smart Software.
+          </h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Discover business-focused software products designed to simplify operations and improve
+            productivity.
+          </p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            {[
+              'Business Management Software',
+              'Industry-specific SaaS',
+              'Cloud Applications',
+              'Digital Business Tools',
+            ].map((item) => (
+              <li class="flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface">
+                <Icon name="check_circle" class="w-4 h-4 text-primary-teal shrink-0" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="pt-gutter-xs">
+            <a
+              href="/#products"
+              class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:text-primary-30 transition-colors duration-state-change"
+            >
+              <span>Explore Our Products</span>
+              <Icon name="arrow_forward" class="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Multiple Floating SaaS Interfaces -->
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md ambient-panel-shadow flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface">
+                Inventory &amp; Stock
+              </span>
+              <Icon name="inventory_2" class="w-5 h-5 text-primary-teal" />
+            </div>
+            <div class="h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full w-3/4 bg-primary-teal rounded-full"></div>
+            </div>
+            <span class="font-body text-body-sm text-light-outline">
+              Multi-location batch tracking
+            </span>
+          </div>
+
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-gutter-md ambient-panel-shadow flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface">
+                Payroll &amp; Finance
+              </span>
+              <Icon name="account_balance_wallet" class="w-5 h-5 text-iridescent-violet" />
+            </div>
+            <div class="h-2 rounded-full bg-light-secondary-container overflow-hidden">
+              <div class="h-full w-2/3 bg-iridescent-violet rounded-full"></div>
+            </div>
+            <span class="font-body text-body-sm text-light-outline">
+              Automated ledger &amp; compliance
+            </span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
